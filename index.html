@@ -1,0 +1,3092 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B132B">
+<meta name="description" content="가맹거래사·공인중개사·세무사·경영지도사 4자격으로 가맹본부와 예비 가맹점주를 잇는 남택스 프랜차이즈 허브. 정보공개서 정기변경, 가맹계약 검토, 상권·입지 분석, 창업 세무 상담.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="남택스컨설팅 · 남성옥세무회계">
+<meta property="og:title" content="남택스 프랜차이즈 허브 — 본사와 예비 점주를 잇는 4자격 원스톱">
+<meta property="og:description" content="가맹거래사·공인중개사·세무사·경영지도사. 정보공개서 정기변경과 가맹계약 검토, 상권·입지 분석, 창업 세무를 한 창구에서.">
+<title>남택스 프랜차이즈 허브</title>
+<script>
+  /* 테마를 첫 페인트 전에 결정해 깜빡임을 막습니다. */
+  (function () {
+    try {
+      var saved = localStorage.getItem('ntx.theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>
+<style>
+/* =========================================================
+   NAMTAX FRANCHISE HUB — single-file landing page
+   외부 리소스 없음. 모든 스타일·아이콘·도해는 이 파일 안에 있습니다.
+   ========================================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  color-scheme: light;
+  --ink:        #0B132B;
+  --ink-2:      #111C38;
+  --ink-3:      #182445;
+  --gold:       #D4A359;
+  --gold-text:  #8A6326;
+  --gold-soft:  #E7CDA1;
+  --gold-line:  rgba(212, 163, 89, .5);
+
+  --paper:      #F8FAFC;
+  --surface:    #FFFFFF;
+  --surface-2:  #EDF1F7;
+  --text:       #0E1830;
+  --muted:      #5B667E;
+  --line:       rgba(11, 19, 43, .13);
+  --line-2:     rgba(11, 19, 43, .26);
+  --shadow:     0 34px 60px -46px rgba(11, 19, 43, .55);
+  --head-bg:    rgba(248, 250, 252, .88);
+
+  --font-sans: 'Pretendard', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-display: 'Bodoni Moda', 'Pretendard', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --gut: clamp(18px, 4.6vw, 48px);
+  --sec-y: clamp(66px, 8.4vw, 122px);
+  --radius: 3px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:      #080E20;
+  --surface:    #0E1730;
+  --surface-2:  #0B1428;
+  --text:       #E9EDF6;
+  --muted:      #98A4BC;
+  --line:       rgba(233, 237, 246, .13);
+  --line-2:     rgba(233, 237, 246, .27);
+  --gold-text:  #DDB273;
+  --shadow:     0 34px 70px -40px rgba(0, 0, 0, .8);
+  --head-bg:    rgba(8, 14, 32, .88);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.012em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+img, svg { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+::selection { background: var(--gold); color: var(--ink); }
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(1200px, 100% - (var(--gut) * 2));
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 200;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: top .2s;
+}
+.skip:focus { top: 12px; }
+
+/* ---------- 공용 타이포 ---------- */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--gold-line);
+  flex: none;
+}
+
+h2.sec-title {
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  line-height: 1.28;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  margin-top: 16px;
+  word-break: keep-all;
+}
+.sec-desc {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.85;
+  word-break: keep-all;
+  max-width: 44ch;
+}
+
+.sec {
+  padding-block: var(--sec-y);
+  border-top: 1px solid var(--line);
+}
+
+.sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .78fr);
+  gap: 28px 56px;
+  align-items: end;
+  margin-bottom: clamp(30px, 4.2vw, 56px);
+}
+.sec-head__index {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold-text);
+}
+.sec-head__index .num {
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: .06em;
+  line-height: 1;
+}
+.sec-head__index .rule { width: 46px; height: 1px; background: var(--gold-line); }
+.sec-head__index .kick {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+/* ---------- 버튼 ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  padding: 11px 20px 11px 22px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  transition: background .28s ease, color .28s ease, border-color .28s ease, transform .28s ease;
+  max-width: 100%;
+}
+.btn__txt { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.btn__sub {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 400;
+  opacity: .72;
+}
+.btn svg { width: 17px; height: 17px; flex: none; transition: transform .28s ease; }
+.btn:hover svg { transform: translateX(3px); }
+.btn--gold { background: var(--gold); color: #0B132B; }
+.btn--gold:hover { background: #DFB271; }
+.btn--ghost { border-color: rgba(244, 247, 252, .28); color: #F4F7FC; }
+.btn--ghost:hover { border-color: var(--gold); color: var(--gold-soft); background: rgba(212, 163, 89, .07); }
+.btn--ink { background: var(--ink); color: #F8FAFC; }
+.btn--ink:hover { background: var(--ink-3); }
+.btn--line { border-color: var(--line-2); color: var(--text); }
+.btn--line:hover { border-color: var(--gold); color: var(--gold-text); }
+.btn--block { width: 100%; justify-content: space-between; }
+
+/* ---------- 헤더 ---------- */
+.site-head {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  color: #EDF1FA;
+  transition: background .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease;
+  border-bottom: 1px solid transparent;
+}
+.site-head.is-stuck {
+  background: var(--head-bg);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+  color: var(--text);
+  border-bottom-color: var(--line);
+}
+.head-inner {
+  width: min(1200px, 100% - (var(--gut) * 2));
+  margin-inline: auto;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.brand__mark {
+  width: 30px; height: 30px; flex: none;
+  border: 1px solid var(--gold-line);
+  display: grid; place-items: center;
+  color: var(--gold);
+  border-radius: 1px;
+}
+.brand__mark svg { width: 15px; height: 15px; }
+.brand__txt { display: flex; flex-direction: column; min-width: 0; }
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: .16em;
+  line-height: 1;
+  font-weight: 600;
+}
+.brand__sub {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  opacity: .62;
+  margin-top: 5px;
+  white-space: nowrap;
+}
+.head-nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.head-nav a {
+  position: relative;
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: .78;
+  transition: opacity .25s, color .25s;
+  white-space: nowrap;
+}
+.head-nav a::after {
+  content: "";
+  position: absolute;
+  left: 13px; right: 13px; bottom: 3px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+.head-nav a:hover { opacity: 1; }
+.head-nav a:hover::after,
+.head-nav a[aria-current="true"]::after { transform: scaleX(1); }
+.head-nav a[aria-current="true"] { opacity: 1; color: var(--gold-soft); }
+.site-head.is-stuck .head-nav a[aria-current="true"] { color: var(--gold-text); }
+
+.head-tools { display: flex; align-items: center; gap: 8px; margin-left: 10px; }
+.icon-btn {
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border: 1px solid currentColor;
+  border-color: rgba(237, 241, 250, .22);
+  border-radius: 1px;
+  transition: color .25s, border-color .25s, background .25s;
+}
+.site-head.is-stuck .icon-btn { border-color: var(--line-2); }
+.icon-btn:hover { border-color: var(--gold); color: var(--gold); }
+.icon-btn svg { width: 16px; height: 16px; }
+html:not([data-theme="dark"]) .ico-moon { display: none; }
+html[data-theme="dark"] .ico-sun { display: none; }
+.head-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 15px;
+  border: 1px solid var(--gold-line);
+  color: var(--gold-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  border-radius: 1px;
+  transition: background .25s, color .25s, border-color .25s;
+  white-space: nowrap;
+}
+.head-cta:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.site-head.is-stuck .head-cta { color: var(--gold-text); }
+.site-head.is-stuck .head-cta:hover { color: var(--ink); }
+
+/* ---------- 히어로 ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  color: #EEF2FA;
+  padding-top: clamp(104px, 14vh, 148px);
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(244, 247, 252, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 247, 252, .04) 1px, transparent 1px);
+  background-size: 76px 76px;
+  -webkit-mask-image: radial-gradient(120% 90% at 60% 20%, #000 30%, transparent 78%);
+  mask-image: radial-gradient(120% 90% at 60% 20%, #000 30%, transparent 78%);
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(760px, 90vw);
+  aspect-ratio: 1;
+  right: -14vw;
+  top: -24vh;
+  background: radial-gradient(circle, rgba(212, 163, 89, .17) 0%, rgba(212, 163, 89, 0) 66%);
+  pointer-events: none;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+.hero-grid > * { min-width: 0; }
+.hero-copy { padding-bottom: clamp(34px, 5vw, 64px); }
+.hero-copy .eyebrow { color: var(--gold-soft); }
+.hero h1 {
+  margin-top: 22px;
+  font-size: clamp(2.05rem, 4.9vw, 3.95rem);
+  line-height: 1.16;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  word-break: keep-all;
+}
+.hero h1 .hl { color: var(--gold); }
+.hero-lede {
+  margin-top: 22px;
+  max-width: 37rem;
+  color: #B9C3D8;
+  font-size: clamp(14.5px, 1.35vw, 16.5px);
+  line-height: 1.85;
+  word-break: keep-all;
+}
+.hero-cta {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+}
+.hero-cta .btn { flex: 1 1 210px; justify-content: space-between; }
+.hero-meta {
+  margin-top: 38px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-top: 1px solid rgba(244, 247, 252, .12);
+  max-width: 34rem;
+}
+.hero-meta li {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 14px 18px 0 0;
+  margin-right: 18px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #8E9AB4;
+}
+.hero-meta li strong { display: block; color: #E6EBF5; font-weight: 500; margin-top: 5px; letter-spacing: .1em; }
+
+.hero-seal {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 440px);
+  padding-bottom: clamp(30px, 5vw, 60px);
+}
+.hero-seal .seal { width: 100%; height: auto; }
+.seal-spin {
+  transform-box: view-box;
+  transform-origin: 260px 260px;
+  animation: sealspin 140s linear infinite;
+}
+@keyframes sealspin { to { transform: rotate(360deg); } }
+.seal-node { animation: nodepulse 6s ease-in-out infinite; transform-origin: center; }
+.seal-node:nth-of-type(2) { animation-delay: 1.5s; }
+.seal-node:nth-of-type(3) { animation-delay: 3s; }
+.seal-node:nth-of-type(4) { animation-delay: 4.5s; }
+@keyframes nodepulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.seal-cap {
+  margin-top: 6px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .26em;
+  color: #7E8AA6;
+  text-transform: uppercase;
+}
+
+/* 티커 */
+.ticker {
+  border-top: 1px solid rgba(244, 247, 252, .1);
+  overflow: hidden;
+  position: relative;
+}
+.ticker::before, .ticker::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 56px;
+  z-index: 2;
+  pointer-events: none;
+}
+.ticker::before { left: 0; background: linear-gradient(90deg, var(--ink), transparent); }
+.ticker::after { right: 0; background: linear-gradient(270deg, var(--ink), transparent); }
+.ticker__track {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  width: max-content;
+  padding: 15px 0;
+  animation: tick 42s linear infinite;
+}
+.ticker:hover .ticker__track { animation-play-state: paused; }
+@keyframes tick { to { transform: translateX(-50%); } }
+.ticker__track span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #93A0BA;
+  white-space: nowrap;
+}
+.ticker__track i {
+  width: 3px; height: 3px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex: none;
+  opacity: .8;
+}
+
+/* ---------- 자격 카드 ---------- */
+.cred-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.track-panel > * { min-width: 0; }
+.cred {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color .35s ease, transform .35s ease, box-shadow .35s ease;
+  overflow: hidden;
+}
+.cred::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+}
+@media (hover: hover) {
+  .cred:hover { border-color: var(--gold-line); transform: translateY(-4px); box-shadow: var(--shadow); }
+  .cred:hover::before { transform: scaleX(1); }
+}
+.cred__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+.cred__ico {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line);
+  color: var(--gold-text);
+  border-radius: 1px;
+}
+.cred__ico svg { width: 20px; height: 20px; }
+.cred__no {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: .14em;
+  color: var(--muted);
+  opacity: .7;
+}
+.cred h3 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.cred__role {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: .13em;
+  color: var(--gold-text);
+  text-transform: uppercase;
+}
+.cred p {
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.78;
+  word-break: keep-all;
+}
+.cred__syn {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--text);
+  word-break: keep-all;
+}
+.cred__syn b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  color: var(--gold-text);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+/* ---------- 탭 섹션 ---------- */
+.track-tabs {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  gap: 4px;
+  border-radius: var(--radius);
+  max-width: 100%;
+}
+.track-tabs [role="tab"] {
+  padding: 11px 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  border-radius: 1px;
+  transition: background .3s ease, color .3s ease;
+  white-space: nowrap;
+}
+.track-tabs [role="tab"]:hover { color: var(--text); }
+.track-tabs [role="tab"][aria-selected="true"] {
+  background: var(--ink);
+  color: var(--gold-soft);
+  box-shadow: inset 0 0 0 1px transparent;
+}
+html[data-theme="dark"] .track-tabs [role="tab"][aria-selected="true"] {
+  box-shadow: inset 0 0 0 1px var(--gold-line);
+}
+.track-tabs [role="tab"][aria-selected="true"] .tno {
+  color: var(--gold);
+}
+.track-tabs .tno {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .12em;
+  margin-right: 7px;
+  opacity: .8;
+}
+.track-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+.track-hint {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: .15em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.track-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: clamp(18px, 3vw, 34px);
+  align-items: start;
+  animation: panelin .45s ease both;
+}
+.track-panel[hidden] { display: none; }
+@keyframes panelin {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.track-list { border-top: 1px solid var(--line); }
+.track-item {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+  padding: 22px 4px 22px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  border-radius: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  transition: background .3s, padding .3s;
+}
+.track-item:hover { background: color-mix(in srgb, var(--gold) 5%, transparent); }
+.track-item__no {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--gold-text);
+  padding-top: 5px;
+}
+.track-item__body { display: block; min-width: 0; }
+.track-item__title {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.track-item__desc {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.78;
+  word-break: keep-all;
+}
+.track-item__go {
+  color: var(--muted);
+  padding-top: 3px;
+  opacity: .55;
+  transition: color .25s, opacity .25s, transform .25s;
+}
+.track-item:hover .track-item__go { color: var(--gold-text); opacity: 1; transform: translateX(2px); }
+.track-item__go svg { width: 15px; height: 15px; }
+
+.note-card {
+  position: relative;
+  background: var(--ink);
+  color: #EEF2FA;
+  border: 1px solid var(--gold-line);
+  padding: 28px 26px 26px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.note-card::before {
+  content: "";
+  position: absolute;
+  right: -40px; top: -40px;
+  width: 160px; height: 160px;
+  border: 1px solid rgba(212, 163, 89, .22);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.note-card .mono { color: var(--gold); }
+.note-card h4 {
+  margin-top: 16px;
+  font-size: clamp(1.12rem, 1.7vw, 1.35rem);
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+  word-break: keep-all;
+}
+.note-card p {
+  margin-top: 12px;
+  color: #ADB8CE;
+  font-size: 13.5px;
+  line-height: 1.85;
+  word-break: keep-all;
+}
+.note-card__tag {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(244, 247, 252, .12);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.note-card__tag span {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  border: 1px solid rgba(212, 163, 89, .3);
+  padding: 5px 8px;
+  border-radius: 1px;
+}
+.note-card__fine {
+  margin-top: 14px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #8592AC;
+}
+
+/* 진행 절차 */
+.process {
+  margin-top: clamp(34px, 5vw, 58px);
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.process li { min-width: 0; position: relative; padding-left: 0; }
+.process .p-no {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: .16em;
+  color: var(--gold-text);
+}
+.process h4 {
+  margin-top: 8px;
+  font-size: 13.5px;
+  font-weight: 650;
+}
+.process p {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+  word-break: keep-all;
+}
+
+/* ---------- 자가진단 ---------- */
+.sec--diag { background: var(--surface-2); }
+.diag-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  gap: clamp(16px, 2.6vw, 26px);
+  align-items: start;
+}
+.diag-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 32px);
+  min-width: 0;
+}
+.diag-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.diag-top .mono { color: var(--muted); }
+.diag-prog { display: flex; align-items: center; gap: 10px; }
+.diag-prog__bar {
+  width: 84px; height: 2px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.diag-prog__bar i {
+  position: absolute; inset: 0 auto 0 0;
+  width: 0%;
+  background: var(--gold);
+  transition: width .45s cubic-bezier(.2, .7, .2, 1);
+}
+.diag-prog__txt {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--muted);
+}
+.diag-type {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 20px;
+}
+.diag-type button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: left;
+  transition: border-color .25s, background .25s, color .25s;
+  min-width: 0;
+}
+.diag-type button svg { width: 18px; height: 18px; color: var(--gold-text); flex: none; }
+.diag-type button span { display: block; font-size: 13.5px; font-weight: 600; }
+.diag-type button small { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+.diag-type button:hover { border-color: var(--gold-line); }
+.diag-type button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #F8FAFC;
+}
+html[data-theme="dark"] .diag-type button[aria-pressed="true"] { border-color: var(--gold-line); }
+.diag-type button[aria-pressed="true"] svg { color: var(--gold); }
+.diag-type button[aria-pressed="true"] small { color: #A9B5CC; }
+
+.qgroup { padding-top: 22px; }
+.qgroup + .qgroup { margin-top: 22px; border-top: 1px dashed var(--line); }
+.qhead {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-bottom: 12px;
+}
+.qhead .qno {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  color: var(--gold-text);
+}
+.qhead h3 {
+  font-size: 14.5px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.qhead .qhint {
+  font-size: 11px;
+  color: var(--muted);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 7px; min-width: 0; }
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 9px 13px;
+  border: 1px solid var(--line-2);
+  border-radius: 2px;
+  font-size: 12.8px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text);
+  transition: border-color .22s, background .22s, color .22s;
+  text-align: left;
+}
+.chip .chip-s { font-size: 10.5px; color: var(--muted); }
+.chip:hover { border-color: var(--gold); }
+.chip[aria-pressed="true"], .chip[aria-checked="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #F8FAFC;
+}
+.chip[aria-pressed="true"] .chip-s, .chip[aria-checked="true"] .chip-s { color: #A9B5CC; }
+html[data-theme="dark"] .chip[aria-pressed="true"],
+html[data-theme="dark"] .chip[aria-checked="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+html[data-theme="dark"] .chip[aria-pressed="true"] .chip-s,
+html[data-theme="dark"] .chip[aria-checked="true"] .chip-s { color: rgba(11, 19, 43, .65); }
+
+.diag-foot {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* 결과 패널 */
+.result {
+  position: relative;
+  background: var(--ink);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+  padding: clamp(22px, 3vw, 32px);
+  color: #EEF2FA;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.result::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), rgba(212, 163, 89, 0));
+}
+.result-empty {
+  margin: auto 0;
+  text-align: center;
+  padding: 26px 10px;
+  border: 1px dashed rgba(244, 247, 252, .16);
+  color: #8C99B3;
+}
+.result-empty svg { width: 30px; height: 30px; margin: 0 auto 14px; color: var(--gold); opacity: .8; }
+.result-empty p { font-size: 13px; line-height: 1.8; }
+.result-empty .mono { color: #6F7C97; display: block; margin-bottom: 10px; }
+.result-body { animation: panelin .5s ease both; }
+.result-body[hidden] { display: none; }
+.result-body .mono { color: var(--gold); }
+.result-track {
+  margin-top: 12px;
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+.result-desc {
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #ADB8CE;
+  word-break: keep-all;
+}
+.result-summary {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-left: 2px solid var(--gold);
+  background: rgba(244, 247, 252, .05);
+  font-size: 12.3px;
+  line-height: 1.7;
+  color: #D9E0EE;
+  word-break: keep-all;
+}
+.result-points {
+  margin-top: 20px;
+  display: grid;
+  gap: 10px;
+}
+.result-points li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 9px;
+  font-size: 12.7px;
+  line-height: 1.65;
+  color: #DCE3F0;
+  word-break: keep-all;
+}
+.result-points svg {
+  width: 14px; height: 14px;
+  color: var(--gold);
+  margin-top: 3px;
+}
+.result-cta {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--gold);
+  color: var(--ink);
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  font-weight: 650;
+  transition: background .25s;
+}
+.result-cta:hover { background: #DFB271; }
+.result-cta svg { width: 16px; height: 16px; }
+.result-fine {
+  margin-top: 12px;
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: #7D8AA6;
+}
+
+/* ---------- 상담 폼 ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: clamp(24px, 4vw, 54px);
+  align-items: start;
+}
+.contact-aside { min-width: 0; }
+.contact-mail {
+  display: block;
+  margin-top: 26px;
+  padding: 20px 0 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.contact-mail .mono { color: var(--gold-text); }
+.contact-mail a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: clamp(0.98rem, 1.6vw, 1.16rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  word-break: break-all;
+  transition: color .25s;
+}
+.contact-mail a:hover { color: var(--gold-text); }
+.contact-mail a svg { width: 16px; height: 16px; color: var(--gold-text); flex: none; }
+.contact-addr { margin-top: 18px; }
+.contact-addr .mono { color: var(--muted); }
+.contact-addr p {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--text);
+  word-break: keep-all;
+}
+.contact-addr span { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.contact-creds {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.contact-creds span {
+  font-size: 11px;
+  border: 1px solid var(--line);
+  padding: 5px 9px;
+  color: var(--muted);
+  border-radius: 1px;
+}
+
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 34px);
+  min-width: 0;
+  box-shadow: 0 40px 70px -60px rgba(11, 19, 43, .5);
+}
+.form-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.form-top .mono { color: var(--muted); }
+.seg {
+  display: inline-flex;
+  gap: 22px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+  width: 100%;
+}
+.seg button {
+  position: relative;
+  padding: 10px 2px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color .25s;
+}
+.seg button::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+.seg button[aria-pressed="true"] { color: var(--text); }
+.seg button[aria-pressed="true"]::after { transform: scaleX(1); }
+
+.frow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.field { margin-bottom: 18px; min-width: 0; }
+.flabel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.flabel em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: .14em;
+  color: var(--gold-text);
+  text-transform: uppercase;
+}
+.input, .textarea {
+  width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line-2);
+  border-radius: 2px;
+  padding: 12px 13px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  transition: border-color .25s, background .25s, box-shadow .25s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.input::placeholder, .textarea::placeholder { color: var(--muted); opacity: .75; }
+.input:focus, .textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 163, 89, .16);
+}
+.input[aria-invalid="true"], .textarea[aria-invalid="true"] { border-color: #C4553F; }
+.textarea { min-height: 104px; resize: vertical; }
+.ferr {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #B84A36;
+  line-height: 1.5;
+  min-height: 0;
+  display: none;
+}
+.ferr.on { display: block; }
+html[data-theme="dark"] .ferr { color: #F09A85; }
+
+.consent {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 2px;
+  margin-bottom: 18px;
+}
+.consent input {
+  width: 16px; height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--gold-text);
+  cursor: pointer;
+}
+.consent label {
+  font-size: 11.8px;
+  line-height: 1.7;
+  color: var(--muted);
+  cursor: pointer;
+  word-break: keep-all;
+}
+.consent b { color: var(--text); font-weight: 600; }
+.consent.err { border-color: #C4553F; }
+
+.submit-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.submit-btn {
+  flex: 1 1 220px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 18px 0 20px;
+  background: var(--ink);
+  color: #F8FAFC;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 650;
+  transition: background .25s, opacity .25s;
+}
+.submit-btn:hover { background: var(--ink-3); }
+.submit-btn[disabled] { opacity: .6; pointer-events: none; }
+.submit-btn svg { width: 17px; height: 17px; color: var(--gold); }
+html[data-theme="dark"] .submit-btn { background: var(--gold); color: var(--ink); }
+html[data-theme="dark"] .submit-btn:hover { background: #DFB271; }
+html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
+.form-note {
+  margin-top: 12px;
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* 최근 접수 */
+.recent {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.recent-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.recent-head .mono { color: var(--muted); }
+.recent-clear {
+  font-size: 10.5px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-2);
+}
+.recent-clear:hover { color: var(--gold-text); }
+.recent-list { margin-top: 12px; display: grid; gap: 8px; }
+.recent-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 12px;
+}
+.recent-item b { font-weight: 600; font-size: 12.5px; }
+.recent-item .meta {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: .06em;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+}
+.recent-item p {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.recent-empty {
+  font-size: 11.5px;
+  color: var(--muted);
+  padding: 12px 0 2px;
+}
+
+/* 성공 화면 */
+.success { animation: panelin .45s ease both; }
+.success[hidden] { display: none; }
+.success__badge {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border: 1px solid var(--gold-line);
+  color: var(--gold-text);
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+.success__badge svg { width: 20px; height: 20px; }
+.success h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+.success > p {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.success__sum {
+  margin: 18px 0 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 2px;
+  padding: 14px 15px;
+  display: grid;
+  gap: 7px;
+  font-size: 12.5px;
+}
+.success__sum div { display: flex; gap: 10px; justify-content: space-between; }
+.success__sum dt { color: var(--muted); flex: none; }
+.success__sum dd { margin: 0; text-align: right; word-break: break-all; }
+.success__acts { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.success__acts .btn { min-height: 46px; font-size: 12.5px; padding: 8px 14px; gap: 8px; }
+.success__fine { margin-top: 14px; font-size: 10.5px; color: var(--muted); line-height: 1.7; }
+
+/* ---------- 푸터 ---------- */
+.site-foot {
+  background: var(--ink);
+  color: #C3CCDD;
+  border-top: 1px solid rgba(212, 163, 89, .28);
+  padding-top: clamp(44px, 6vw, 72px);
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr) minmax(0, .9fr);
+  gap: 34px;
+}
+.foot-brand .brand__name { color: #F8FAFC; font-size: 22px; }
+.foot-brand .brand__sub { color: #8D99B2; }
+.foot-brand p {
+  margin-top: 16px;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: #97A3BA;
+  word-break: keep-all;
+  max-width: 34ch;
+}
+.foot-brand .foot-mail {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: .04em;
+  color: var(--gold-soft);
+  border-bottom: 1px solid rgba(212, 163, 89, .35);
+  padding-bottom: 2px;
+}
+.foot-col h4 {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.foot-col ul { display: grid; gap: 8px; }
+.foot-col li { font-size: 12px; line-height: 1.7; color: #A6B1C7; word-break: keep-all; }
+.foot-col a:hover { color: var(--gold-soft); }
+.foot-legal {
+  margin-top: clamp(32px, 4vw, 48px);
+  padding-top: 22px;
+  border-top: 1px solid rgba(244, 247, 252, .1);
+}
+.foot-legal summary {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #8895AD;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.foot-legal summary::-webkit-details-marker { display: none; }
+.foot-legal summary::before { content: "+"; color: var(--gold); font-size: 11px; }
+.foot-legal[open] summary::before { content: "–"; }
+.foot-legal ul {
+  margin-top: 14px;
+  display: grid;
+  gap: 6px;
+  max-width: 72ch;
+}
+.foot-legal li {
+  font-size: 10.5px;
+  line-height: 1.8;
+  color: #93A0B8;
+  word-break: keep-all;
+}
+.foot-bottom {
+  margin-top: 26px;
+  padding: 18px 0 calc(22px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(244, 247, 252, .08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #8390A8;
+}
+
+/* ---------- 토스트 ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 14px);
+  z-index: 120;
+  max-width: calc(100% - 32px);
+  padding: 12px 18px;
+  background: var(--ink);
+  color: #F4F7FC;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+  font-size: 12.5px;
+  line-height: 1.5;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease;
+  text-align: center;
+  word-break: keep-all;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 스크롤 등장 ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .75s ease, transform .75s cubic-bezier(.2, .6, .2, 1);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+.cred-grid .reveal:nth-child(2) { transition-delay: .07s; }
+.cred-grid .reveal:nth-child(3) { transition-delay: .14s; }
+.cred-grid .reveal:nth-child(4) { transition-delay: .21s; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1080px) {
+  .cred-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-seal { max-width: 360px; }
+  .sec-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .sec-desc { max-width: 58ch; }
+}
+
+@media (min-width: 901px) {
+  .diag-grid .result { position: sticky; top: 92px; }
+}
+
+@media (max-width: 900px) {
+  .head-nav { display: none; }
+  .head-tools { margin-left: auto; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-seal {
+    justify-self: center;
+    width: min(78%, 340px);
+    order: 2;
+    padding-bottom: 10px;
+  }
+  .hero-copy { padding-bottom: 0; }
+  .track-panel { grid-template-columns: minmax(0, 1fr); }
+  .note-card { order: -1; }
+  .diag-grid { grid-template-columns: minmax(0, 1fr); }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .contact-aside { order: 2; }
+  .process { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; }
+  .foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .foot-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  html { scroll-padding-top: 76px; }
+  .head-inner { height: 62px; gap: 12px; }
+  .brand__name { font-size: 17px; }
+  .brand__sub { display: none; }
+  .head-cta { padding: 0 11px; font-size: 11.5px; }
+  .head-cta svg { display: none; }
+  .icon-btn { width: 34px; height: 34px; }
+  .hero { padding-top: 94px; }
+  .hero-meta { gap: 4px 0; }
+  .hero-meta li { white-space: normal; }
+  .hero-meta li { flex: 1 1 100%; margin-right: 0; padding: 10px 0 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .hero-meta li strong { margin-top: 0; }
+  .hero-cta .btn { flex: 1 1 100%; }
+  .cred-grid { grid-template-columns: minmax(0, 1fr); }
+  .track-tabs { width: 100%; }
+  .track-tabs [role="tab"] { flex: 1 1 0; padding: 10px 8px; text-align: center; font-size: 12.5px; }
+  .track-item { grid-template-columns: 32px minmax(0, 1fr); }
+  .track-item__go { display: none; }
+  .diag-type { grid-template-columns: 1fr 1fr; }
+  .diag-type button { padding: 11px 10px; gap: 8px; }
+  .diag-type button small { display: none; }
+  .frow { grid-template-columns: 1fr; gap: 0; }
+  .form-top { margin-bottom: 14px; }
+  .process { grid-template-columns: 1fr 1fr; }
+  .foot-grid { grid-template-columns: 1fr; gap: 26px; }
+  .foot-bottom { gap: 6px; }
+  .result { min-height: 260px; }
+}
+
+@media (max-width: 380px) {
+  .diag-type { grid-template-columns: 1fr; }
+  .track-tabs .tno { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+  .ticker__track { animation: none; }
+}
+
+@media print {
+  .site-head, .hero-cta, .toast, .ticker { display: none; }
+  body { background: #fff; color: #000; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<!-- 인라인 SVG 심볼 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12h15"/><path d="M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12.5l5 5L20 6.5"/>
+    </symbol>
+    <symbol id="ic-seal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="9.5" r="5.6"/>
+      <path d="M8.6 14.2L7 21l5-2.7L17 21l-1.6-6.8"/>
+      <path d="M9.8 9.6l1.5 1.5 3-3.2"/>
+    </symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/>
+      <circle cx="12" cy="10" r="2.6"/>
+    </symbol>
+    <symbol id="ic-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4.5" y="3" width="15" height="18" rx="1.5"/>
+      <path d="M8 7.5h8M8 11.5h2.5M13.5 11.5H16M8 15.5h2.5M13.5 15.5H16M8 18.5h8"/>
+    </symbol>
+    <symbol id="ic-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4v16h16"/>
+      <path d="M7.5 16.5v-4M11.5 16.5v-7M15.5 16.5v-5.5M19 16.5V7"/>
+    </symbol>
+    <symbol id="ic-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="7.5" width="18" height="12" rx="1.5"/>
+      <path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 12.5h18M10 12.5v2h4v-2"/>
+    </symbol>
+    <symbol id="ic-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 10v10h16V10"/>
+      <path d="M3 10l2-6h14l2 6"/>
+      <path d="M8 20v-5h8v5"/>
+      <path d="M3 10h18"/>
+    </symbol>
+    <symbol id="ic-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 3h8l4 4v14H6z"/>
+      <path d="M14 3v4h4M9 12h6M9 15.5h6M9 19h4"/>
+    </symbol>
+    <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="1.5"/>
+      <path d="M3.5 6.5L12 13l8.5-6.5"/>
+    </symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>
+    </symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a6.9 6.9 0 0 0 10.7 10.7z"/>
+    </symbol>
+    <symbol id="ic-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="8" cy="8" r="4.2"/>
+      <path d="M11 11l8.5 8.5M16 16l2-2M14 14l2-2"/>
+    </symbol>
+    <symbol id="ic-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/>
+      <path d="M7 12h10"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-head" id="siteHead">
+  <div class="head-inner">
+    <a class="brand" href="#top" aria-label="남택스 프랜차이즈 허브, 맨 위로">
+      <span class="brand__mark" aria-hidden="true">
+        <svg><use href="#ic-seal"/></svg>
+      </span>
+      <span class="brand__txt">
+        <span class="brand__name">NAMTAX</span>
+        <span class="brand__sub">Franchise Hub · 남택스컨설팅</span>
+      </span>
+    </a>
+
+    <nav class="head-nav" aria-label="주요 섹션">
+      <a href="#credentials">4대 자격</a>
+      <a href="#tracks">본사 · 점주</a>
+      <a href="#diagnosis">자가진단</a>
+      <a href="#contact">상담 신청</a>
+    </nav>
+
+    <div class="head-tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드로 전환">
+        <svg class="ico-sun" aria-hidden="true"><use href="#ic-sun"/></svg>
+        <svg class="ico-moon" aria-hidden="true"><use href="#ic-moon"/></svg>
+      </button>
+      <a class="head-cta" href="#contact">
+        상담 신청
+        <svg width="13" height="13" aria-hidden="true"><use href="#ic-arrow"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Namtax Franchise Hub · Seoul Magok</p>
+        <h1>프랜차이즈의 양 끝을,<br><span class="hl">하나의 기준</span>으로.</h1>
+        <p class="hero-lede">
+          가맹본부의 모집과 예비 점주의 판단은 결국 같은 질문에서 출발합니다.
+          가맹거래사·공인중개사·세무사·경영지도사, 네 자격을 한 사람이 운용해
+          그 질문을 한 문서 안에서 정리합니다.
+        </p>
+
+        <div class="hero-cta">
+          <button class="btn btn--gold" type="button" data-cta-mode="hq">
+            <span class="btn__txt">
+              본사입니다
+              <span class="btn__sub">가맹점 유치 · 정보공개서</span>
+            </span>
+            <svg aria-hidden="true"><use href="#ic-arrow"/></svg>
+          </button>
+          <button class="btn btn--ghost" type="button" data-cta-mode="owner">
+            <span class="btn__txt">
+              예비 점주입니다
+              <span class="btn__sub">창업 상담 · 팩트체크</span>
+            </span>
+            <svg aria-hidden="true"><use href="#ic-arrow"/></svg>
+          </button>
+        </div>
+
+        <ul class="hero-meta">
+          <li>Since<strong>2016</strong></li>
+          <li>Qualifications<strong>4자격 · 원스톱</strong></li>
+          <li>Office<strong>마곡나루역 · C동 417–419</strong></li>
+        </ul>
+      </div>
+
+      <div class="hero-seal">
+        <svg class="seal" viewBox="0 0 520 520" role="img" aria-label="가맹거래사, 공인중개사, 세무사, 경영지도사 네 자격을 축으로 본사와 예비 점주를 연결하는 남택스 프랜차이즈 허브 도해">
+          <defs>
+            <radialGradient id="sealGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#D4A359" stop-opacity=".18"/>
+              <stop offset="62%" stop-color="#D4A359" stop-opacity=".05"/>
+              <stop offset="100%" stop-color="#D4A359" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <circle cx="260" cy="260" r="252" fill="url(#sealGlow)"/>
+          <circle cx="260" cy="260" r="200" fill="none" stroke="#D4A359" stroke-opacity=".34"/>
+          <circle cx="260" cy="260" r="200" fill="none" stroke="#D4A359" stroke-opacity=".07" stroke-width="16"/>
+          <g class="seal-spin">
+            <circle cx="260" cy="260" r="178" fill="none" stroke="#D4A359" stroke-opacity=".58" stroke-width="1" stroke-dasharray="2 10"/>
+          </g>
+
+          <!-- 네 방향 연결선: 중심 원에서 바깥 링의 노드까지 -->
+          <g stroke="#D4A359" stroke-opacity=".4" stroke-dasharray="3 7">
+            <line x1="174" y1="174" x2="124" y2="124"/>
+            <line x1="346" y1="174" x2="396" y2="124"/>
+            <line x1="346" y1="346" x2="396" y2="396"/>
+            <line x1="174" y1="346" x2="124" y2="396"/>
+          </g>
+
+          <!-- 중심 -->
+          <circle cx="260" cy="260" r="118" fill="rgba(11,19,43,.66)" stroke="#E7CDA1" stroke-opacity=".3"/>
+          <text x="260" y="252" text-anchor="middle" fill="#F8FAFC" font-family="'Bodoni Moda', Georgia, serif" font-size="27" letter-spacing="3">NAMTAX</text>
+          <line x1="224" y1="266" x2="296" y2="266" stroke="#D4A359" stroke-opacity=".6"/>
+          <text x="260" y="284" text-anchor="middle" fill="#D4A359" font-family="'JetBrains Mono', monospace" font-size="7.6" letter-spacing="3.4">FRANCHISE HUB</text>
+          <text x="260" y="301" text-anchor="middle" fill="#93A0BA" font-family="'JetBrains Mono', monospace" font-size="6.8" letter-spacing="2.2">4 QUALIFICATIONS</text>
+
+          <!-- 노드 4개: 바깥 링 위 -->
+          <g fill="#D4A359">
+            <circle cx="119" cy="119" r="4.5"/>
+            <circle cx="401" cy="119" r="4.5"/>
+            <circle cx="401" cy="401" r="4.5"/>
+            <circle cx="119" cy="401" r="4.5"/>
+          </g>
+          <g fill="none" stroke="#D4A359" stroke-opacity=".55">
+            <circle class="seal-node" cx="119" cy="119" r="12"/>
+            <circle class="seal-node" cx="401" cy="119" r="12"/>
+            <circle class="seal-node" cx="401" cy="401" r="12"/>
+            <circle class="seal-node" cx="119" cy="401" r="12"/>
+          </g>
+
+          <g fill="#DCE3F0" font-family="'Pretendard', system-ui, sans-serif" font-size="12.5" font-weight="500">
+            <text x="101" y="100" text-anchor="end">가맹거래사</text>
+            <text x="419" y="100" text-anchor="start">공인중개사</text>
+            <text x="419" y="420" text-anchor="start">세무사</text>
+            <text x="101" y="420" text-anchor="end">경영지도사</text>
+          </g>
+          <g fill="#7E8AA6" font-family="'JetBrains Mono', monospace" font-size="6.8" letter-spacing="1.6">
+            <text x="101" y="115" text-anchor="end">FRANCHISE</text>
+            <text x="419" y="115" text-anchor="start">REAL ESTATE</text>
+            <text x="419" y="435" text-anchor="start">TAX</text>
+            <text x="101" y="435" text-anchor="end">MANAGEMENT</text>
+          </g>
+
+          <!-- 눈금 -->
+          <g stroke="#D4A359" stroke-opacity=".4">
+            <line x1="260" y1="52" x2="260" y2="62"/>
+            <line x1="260" y1="458" x2="260" y2="468"/>
+            <line x1="52" y1="260" x2="62" y2="260"/>
+            <line x1="458" y1="260" x2="468" y2="260"/>
+          </g>
+        </svg>
+        <p class="seal-cap">One desk · Four qualifications</p>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>정보공개서 정기변경 · 4월 마감</span><i></i>
+        <span>가맹사업법 · 가맹계약 검토</span><i></i>
+        <span>상권 · 점포 입지 분석</span><i></i>
+        <span>창업 세무 · 법인/개인 유불리</span><i></i>
+        <span>정책자금 사전 진단</span><i></i>
+        <span>세무 기장 · 결산</span><i></i>
+        <span>정보공개서 정기변경 · 4월 마감</span><i></i>
+        <span>가맹사업법 · 가맹계약 검토</span><i></i>
+        <span>상권 · 점포 입지 분석</span><i></i>
+        <span>창업 세무 · 법인/개인 유불리</span><i></i>
+        <span>정책자금 사전 진단</span><i></i>
+        <span>세무 기장 · 결산</span><i></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 자격 ================= -->
+  <section class="sec" id="credentials">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-head__index">
+            <span class="num">01</span><span class="rule"></span><span class="kick">Four Credentials</span>
+          </div>
+          <h2 class="sec-title">네 개의 자격,<br>하나의 판단.</h2>
+        </div>
+        <p class="sec-desc">
+          자격을 나열하는 것만으로는 부족합니다. 같은 사안을 법령, 입지, 세무, 운영의
+          네 각도에서 동시에 검토할 때 판단의 빈틈이 줄어듭니다.
+        </p>
+      </div>
+
+      <div class="cred-grid">
+        <article class="cred reveal">
+          <div class="cred__top">
+            <span class="cred__ico"><svg aria-hidden="true"><use href="#ic-seal"/></svg></span>
+            <span class="cred__no">01 / 04</span>
+          </div>
+          <h3>가맹거래사</h3>
+          <p class="cred__role">Franchise · Disclosure</p>
+          <p>정보공개서 작성·등록과 정기변경, 가맹계약서의 영업지역·해지·갱신 조항을 가맹사업법 기준으로 검토합니다.</p>
+          <p class="cred__syn"><b>결합 시너지</b>본사가 쓰는 모집 문구와 점주가 읽는 서류를 같은 법령 언어로 맞춥니다.</p>
+        </article>
+
+        <article class="cred reveal">
+          <div class="cred__top">
+            <span class="cred__ico"><svg aria-hidden="true"><use href="#ic-pin"/></svg></span>
+            <span class="cred__no">02 / 04</span>
+          </div>
+          <h3>공인중개사</h3>
+          <p class="cred__role">Location · Lease</p>
+          <p>후보 점포의 임대 조건과 권리금, 상권의 유동 인구와 동종 업종 밀도를 현장 기준으로 확인합니다.</p>
+          <p class="cred__syn"><b>결합 시너지</b>계약서상 조건과 현장의 조건이 어긋나는 지점을 먼저 찾습니다.</p>
+        </article>
+
+        <article class="cred reveal">
+          <div class="cred__top">
+            <span class="cred__ico"><svg aria-hidden="true"><use href="#ic-calc"/></svg></span>
+            <span class="cred__no">03 / 04</span>
+          </div>
+          <h3>세무사</h3>
+          <p class="cred__role">Tax · Accounting</p>
+          <p>법인과 개인의 유불리, 부가가치세·소득세 구조, 초기 비용의 처리와 기장·결산을 맡습니다.</p>
+          <p class="cred__syn"><b>결합 시너지</b>매출 추정이 아니라 세후 현금흐름으로 출점을 판단하게 합니다.</p>
+        </article>
+
+        <article class="cred reveal">
+          <div class="cred__top">
+            <span class="cred__ico"><svg aria-hidden="true"><use href="#ic-chart"/></svg></span>
+            <span class="cred__no">04 / 04</span>
+          </div>
+          <h3>경영지도사</h3>
+          <p class="cred__role">Business · Funding</p>
+          <p>사업계획서와 정책자금 사전 진단, 조직과 운영 체계를 정리합니다.</p>
+          <p class="cred__syn"><b>결합 시너지</b>자금 조달 계획과 운영 계획을 한 장의 사업계획서로 묶습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 본사·점주 ================= -->
+  <section class="sec" id="tracks">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-head__index">
+            <span class="num">02</span><span class="rule"></span><span class="kick">Two Sides</span>
+          </div>
+          <h2 class="sec-title">본사의 언어와<br>점주의 언어를 함께.</h2>
+        </div>
+        <p class="sec-desc">
+          같은 프랜차이즈라도 본사가 보는 서류와 점주가 보는 서류는 다릅니다.
+          두 쪽의 문서를 나란히 놓고 읽는 것이 이 허브의 방식입니다.
+        </p>
+      </div>
+
+      <div class="track-tools reveal">
+        <div class="track-tabs" role="tablist" aria-label="본사와 예비 점주 업무 전환">
+          <button role="tab" id="tab-hq" aria-selected="true" aria-controls="panel-hq" data-track="hq" type="button">
+            <span class="tno">A</span>가맹본부 · 본사
+          </button>
+          <button role="tab" id="tab-owner" aria-selected="false" aria-controls="panel-owner" data-track="owner" tabindex="-1" type="button">
+            <span class="tno">B</span>예비 가맹점주
+          </button>
+        </div>
+        <span class="track-hint">Select a side</span>
+      </div>
+
+      <!-- 본사 패널 -->
+      <div class="track-panel" id="panel-hq" role="tabpanel" aria-labelledby="tab-hq" data-panel="hq">
+        <div class="track-list">
+          <button class="track-item" type="button" data-mode="hq" data-interest="recruit" data-label="가맹점 영업·모집 대행" aria-label="가맹점 영업·모집 대행으로 상담 신청">
+            <span class="track-item__no">01</span>
+            <span class="track-item__body">
+              <span class="track-item__title">가맹점 영업·모집 대행</span>
+              <span class="track-item__desc">브랜드에 맞는 모집 채널과 상담 응대를 설계하고, 가맹 희망자의 자금·경험 조건을 사전에 확인합니다.</span>
+            </span>
+            <span class="track-item__go" aria-hidden="true"><svg><use href="#ic-arrow"/></svg></span>
+          </button>
+          <button class="track-item" type="button" data-mode="hq" data-interest="renew" data-label="정보공개서 정기변경·결산" aria-label="정보공개서 정기변경과 결산으로 상담 신청">
+            <span class="track-item__no">02</span>
+            <span class="track-item__body">
+              <span class="track-item__title">정보공개서 정기변경 + 결산 원스톱</span>
+              <span class="track-item__desc">매년 4월 마감인 정기변경 서류와 결산 자료를 한 일정으로 준비합니다. 기재 항목의 변경과 첨부 서류를 함께 점검합니다.</span>
+            </span>
+            <span class="track-item__go" aria-hidden="true"><svg><use href="#ic-arrow"/></svg></span>
+          </button>
+          <button class="track-item" type="button" data-mode="hq" data-interest="contract" data-label="가맹계약·분쟁 예방" aria-label="가맹계약과 분쟁 예방으로 상담 신청">
+            <span class="track-item__no">03</span>
+            <span class="track-item__body">
+              <span class="track-item__title">가맹계약·분쟁 예방</span>
+              <span class="track-item__desc">표준 가맹계약서, 영업지역 설정, 해지·갱신·위약 조항을 점검해 분쟁 소지를 줄입니다.</span>
+            </span>
+            <span class="track-item__go" aria-hidden="true"><svg><use href="#ic-arrow"/></svg></span>
+          </button>
+          <button class="track-item" type="button" data-mode="hq" data-interest="tax" data-label="세무 기장" aria-label="세무 기장으로 상담 신청">
+            <span class="track-item__no">04</span>
+            <span class="track-item__body">
+              <span class="track-item__title">세무 기장</span>
+              <span class="track-item__desc">본사 법인·개인사업자의 기장과 결산, 가맹금·로열티의 회계 처리를 정리합니다.</span>
+            </span>
+            <span class="track-item__go" aria-hidden="true"><svg><use href="#ic-arrow"/></svg></span>
+          </button>
+        </div>
+
+        <aside class="note-card">
+          <p class="mono">HQ Calendar</p>
+          <h4>4월은 정기변경의<br>마감입니다.</h4>
+          <p>
+            정보공개서 정기변경은 매년 4월까지 마쳐야 합니다. 결산·세무 일정과
+            겹치지 않도록 1~3월에 자료를 정리해 두는 편이 안전합니다.
+          </p>
+          <div class="note-card__tag">
+            <span>정보공개서</span><span>결산</span><span>기장</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 점주 패널 -->
+      <div class="track-panel" id="panel-owner" role="tabpanel" aria-labelledby="tab-owner" data-panel="owner" hidden>
+        <div class="track-list">
+          <button class="track-item" type="button" data-mode="owner" data-interest="doc" data-label="정보공개서 팩트체크" aria-label="정보공개서 팩트체크로 상담 신청">
+            <span class="track-item__no">01</span>
+            <span class="track-item__body">
+              <span class="track-item__title">정보공개서 팩트체크</span>
+              <span class="track-item__desc">등록 여부와 기재 항목, 예상 매출의 산정 근거, 가맹점 현황과 폐점 이력을 확인합니다.</span>
+            </span>
+            <span class="track-item__go" aria-hidden="true"><svg><use href="#ic-arrow"/></svg></span>
+          </button>
+          <button class="track-item" type="button" data-mode="owner" data-interest="location" data-label="상권·점포 입지 검토" aria-label="상권과 점포 입지 검토로 상담 신청">
+            <span class="track-item__no">02</span>
+            <span class="track-item__body">
+              <span class="track-item__title">상권·점포 입지 검토</span>
+              <span class="track-item__desc">후보지의 임대료·권리금·유동 인구·동종 업종 밀도를 같은 기준으로 비교합니다.</span>
+            </span>
+            <span class="track-item__go" aria-hidden="true"><svg><use href="#ic-arrow"/></svg></span>
+          </button>
+          <button class="track-item" type="button" data-mode="owner" data-interest="tax" data-label="창업 세무·법인/개인 유불리" aria-label="창업 세무 상담 신청">
+            <span class="track-item__no">03</span>
+            <span class="track-item__body">
+              <span class="track-item__title">창업 세무·법인/개인 유불리</span>
+              <span class="track-item__desc">초기 투자와 부가가치세·소득세 구조를 계산해 법인과 개인의 유불리를 비교합니다.</span>
+            </span>
+            <span class="track-item__go" aria-hidden="true"><svg><use href="#ic-arrow"/></svg></span>
+          </button>
+          <button class="track-item" type="button" data-mode="owner" data-interest="fund" data-label="정책자금 사전 진단" aria-label="정책자금 사전 진단으로 상담 신청">
+            <span class="track-item__no">04</span>
+            <span class="track-item__body">
+              <span class="track-item__title">정책자금 사전 진단</span>
+              <span class="track-item__desc">지원 가능성이 있는 사업과 필요 서류를 미리 확인해 자금 계획의 순서를 정합니다.</span>
+            </span>
+            <span class="track-item__go" aria-hidden="true"><svg><use href="#ic-arrow"/></svg></span>
+          </button>
+        </div>
+
+        <aside class="note-card">
+          <p class="mono">Check First</p>
+          <h4>예상 매출은<br>보장이 아닙니다.</h4>
+          <p>
+            정보공개서의 예상 매출은 산정 근거를 확인해야 하는 참고 자료입니다.
+            영업지역, 가맹금, 필수품목, 해지 조건을 먼저 읽어야 합니다.
+          </p>
+          <div class="note-card__tag">
+            <span>팩트체크</span><span>상권</span><span>계약</span>
+          </div>
+          <p class="note-card__fine">정책자금은 지원이 확정된 것이 아니며, 심사 결과에 따라 달라집니다.</p>
+        </aside>
+      </div>
+
+      <ol class="process reveal" aria-label="공통 진행 절차">
+        <li>
+          <span class="p-no">STEP 01</span>
+          <h4>상담 접수</h4>
+          <p>온라인 신청 또는 이메일로 현재 상황을 남깁니다.</p>
+        </li>
+        <li>
+          <span class="p-no">STEP 02</span>
+          <h4>자료 확인</h4>
+          <p>정보공개서·계약서·재무 자료의 범위를 정합니다.</p>
+        </li>
+        <li>
+          <span class="p-no">STEP 03</span>
+          <h4>진단·설계</h4>
+          <p>네 자격의 검토를 하나의 정리 문서로 묶습니다.</p>
+        </li>
+        <li>
+          <span class="p-no">STEP 04</span>
+          <h4>이행·사후관리</h4>
+          <p>등록·계약·기장까지 일정에 따라 추적합니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 03 자가진단 ================= -->
+  <section class="sec sec--diag" id="diagnosis">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-head__index">
+            <span class="num">03</span><span class="rule"></span><span class="kick">Diagnosis</span>
+          </div>
+          <h2 class="sec-title">세 가지를 고르면,<br>준비 순서가 나옵니다.</h2>
+        </div>
+        <p class="sec-desc">
+          본사인지 예비 점주인지 선택한 뒤 조건을 고르면, 지금 해야 할 준비 항목과
+          추천 트랙을 바로 보여드립니다. 입력한 내용은 저장되지 않습니다.
+        </p>
+      </div>
+
+      <div class="diag-grid">
+        <div class="diag-card reveal">
+          <div class="diag-top">
+            <span class="mono">Self Check · 3 Questions</span>
+            <div class="diag-prog">
+              <span class="diag-prog__bar"><i id="diagBar"></i></span>
+              <span class="diag-prog__txt" id="diagCount">0 / 3</span>
+            </div>
+          </div>
+
+          <div class="diag-type" role="group" aria-label="진단 대상 선택">
+            <button type="button" data-diag-type="hq" aria-pressed="true">
+              <svg aria-hidden="true"><use href="#ic-brief"/></svg>
+              <span>가맹본부<small>본사 · 브랜드 운영</small></span>
+            </button>
+            <button type="button" data-diag-type="owner" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#ic-store"/></svg>
+              <span>예비 점주<small>창업 준비 · 검토</small></span>
+            </button>
+          </div>
+
+          <div id="diagQuestions"></div>
+
+          <p class="diag-foot">
+            진단 결과는 일반적인 안내이며, 실제 준비 범위는 브랜드와 지역, 개별 조건에 따라 달라집니다.
+          </p>
+        </div>
+
+        <div class="result reveal" id="resultPanel">
+          <div class="result-empty" id="resultEmpty">
+            <svg aria-hidden="true"><use href="#ic-scan"/></svg>
+            <span class="mono">Awaiting Input</span>
+            <p>왼쪽에서 유형과 조건을 고르면<br>추천 트랙과 체크포인트가 나타납니다.</p>
+          </div>
+          <div class="result-body" id="resultBody" hidden aria-live="polite">
+            <p class="mono">Recommended Track</p>
+            <h3 class="result-track" id="resTrack"></h3>
+            <p class="result-desc" id="resDesc"></p>
+            <p class="result-summary" id="resSummary"></p>
+            <ol class="result-points" id="resPoints"></ol>
+            <button class="result-cta" type="button" id="resCta">
+              이 트랙으로 상담 신청
+              <svg aria-hidden="true"><use href="#ic-arrow"/></svg>
+            </button>
+            <p class="result-fine">상담 신청서로 이동하며, 진단 결과가 메모에 함께 담깁니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 상담 ================= -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-head__index">
+            <span class="num">04</span><span class="rule"></span><span class="kick">Consultation</span>
+          </div>
+          <h2 class="sec-title">상담 신청</h2>
+        </div>
+        <p class="sec-desc">
+          본사와 예비 점주, 어느 쪽이든 같은 창구에서 시작합니다.
+          남겨 주신 연락처로 확인 후 회신드립니다.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <aside class="contact-aside reveal">
+          <p class="eyebrow">One Desk</p>
+          <p class="sec-desc" style="margin-top:18px">
+            가맹점 유치와 창업 상담을 따로 나누지 않습니다. 본사의 서류와 점주의
+            판단을 같은 기준 위에서 검토하기 때문입니다.
+          </p>
+
+          <div class="contact-mail">
+            <span class="mono">Email</span>
+            <a href="mailto:nam_tax3@naver.com">
+              <svg aria-hidden="true"><use href="#ic-mail"/></svg>
+              nam_tax3@naver.com
+            </a>
+          </div>
+
+          <div class="contact-addr">
+            <span class="mono">Office</span>
+            <p>서울 강서구 마곡중앙로 161-8<br>두산더랜드파크 C동 417~419호</p>
+            <span>마곡나루역 인접 · 남택스컨설팅 · 남성옥세무회계</span>
+          </div>
+
+          <div class="contact-creds" aria-label="대표 자격">
+            <span>세무사</span>
+            <span>경영지도사</span>
+            <span>가맹거래사</span>
+            <span>공인중개사</span>
+          </div>
+        </aside>
+
+        <div class="form-card reveal">
+          <div class="form-top">
+            <span class="mono">Inquiry Form</span>
+            <span class="mono" style="color:var(--gold-text)">Reply by Email</span>
+          </div>
+
+          <div class="seg" role="group" aria-label="상담 유형 선택">
+            <button type="button" data-form-mode="hq" aria-pressed="true">가맹본부 (본사)</button>
+            <button type="button" data-form-mode="owner" aria-pressed="false">예비 가맹점주</button>
+          </div>
+
+          <!-- ============================================================
+               [호스팅 연동 안내]
+               현재 버전은 신청 내용을 이 브라우저의 localStorage 에만
+               저장합니다(개인정보가 서버로 전송되지 않습니다).
+               실제 호스팅에 올려 접수를 받으려면 아래 submitInquiry()
+               의 저장 지점 뒤에 서버 전송을 추가하세요.
+
+                 fetch('/api/inquiry', {
+                   method: 'POST',
+                   headers: { 'Content-Type': 'application/json' },
+                   body: JSON.stringify(record)
+                 }).then(function (r) {
+                   if (!r.ok) throw new Error('submit failed');
+                   return r.json();
+                 });
+
+               카페24·PHP 호스팅이면 mail() 로 받는 스크립트를,
+               별도 서버가 없으면 Formspree·EmailJS 같은 폼 엔드포인트를
+               위 fetch 주소로 지정하면 됩니다.
+               개인정보 수집·이용 동의 문구와 처리방침은 실제 정책에 맞게
+               교체하고, 전송 구간은 HTTPS 로 유지하세요.
+               ============================================================ -->
+
+          <form id="inquiryForm" novalidate>
+            <div class="frow">
+              <div class="field">
+                <label class="flabel" for="fName" id="nameLabel">브랜드명 또는 이름 <em>Required</em></label>
+                <input class="input" id="fName" name="name" type="text" autocomplete="organization" placeholder="예) 남택스 / 홍길동" maxlength="60">
+                <p class="ferr" id="err-name"></p>
+              </div>
+              <div class="field">
+                <label class="flabel" for="fContact">연락처 <em>Required</em></label>
+                <input class="input" id="fContact" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="휴대폰 또는 이메일" maxlength="80">
+                <p class="ferr" id="err-contact"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="flabel">관심 분야 <em>Required</em></span>
+              <div class="chips" id="interestChips" role="radiogroup" aria-label="관심 분야"></div>
+              <p class="ferr" id="err-interest"></p>
+            </div>
+
+            <div class="field">
+              <label class="flabel" for="fMemo">간단한 메모 <em>Optional</em></label>
+              <textarea class="textarea" id="fMemo" name="memo" placeholder="현재 상황, 가맹점 수, 희망 지역 등 편하게 적어 주세요." maxlength="800"></textarea>
+            </div>
+
+            <div class="consent" id="consentBox">
+              <input id="fConsent" type="checkbox">
+              <label for="fConsent">
+                <b>개인정보 수집·이용에 동의합니다.</b>
+                상담 회신 목적으로 이름(브랜드명), 연락처, 문의 내용을 수집하며,
+                목적을 달성한 뒤 파기합니다. 동의를 거부하면 상담이 제한될 수 있습니다.
+              </label>
+            </div>
+            <p class="ferr" id="err-consent"></p>
+
+            <div class="submit-row">
+              <button class="submit-btn" type="submit" id="submitBtn">
+                <span>상담 신청서 접수</span>
+                <svg aria-hidden="true"><use href="#ic-arrow"/></svg>
+              </button>
+            </div>
+            <p class="form-note">
+              현재 시안 버전은 신청 내용을 이 기기에만 임시 저장합니다.
+              호스팅 연동 후에는 담당자 이메일로 전달되도록 설정됩니다.
+            </p>
+          </form>
+
+          <div class="success" id="successPanel" hidden aria-live="polite">
+            <div class="success__badge"><svg aria-hidden="true"><use href="#ic-check"/></svg></div>
+            <h3 id="successTitle">신청서를 저장했습니다.</h3>
+            <p>내용을 확인한 뒤 아래에서 바로 메일로 보내거나 복사할 수 있습니다.</p>
+            <dl class="success__sum" id="successSum"></dl>
+            <div class="success__acts">
+              <a class="btn btn--gold" id="mailBtn" href="mailto:nam_tax3@naver.com">
+                메일 앱으로 보내기
+                <svg aria-hidden="true"><use href="#ic-mail"/></svg>
+              </a>
+              <button class="btn btn--line" type="button" id="copyBtn">내용 복사</button>
+              <button class="btn btn--line" type="button" id="againBtn">새로 작성</button>
+            </div>
+            <p class="success__fine">메일 발송은 사용자의 메일 앱에서 최종 확인 후 전송됩니다. 메일 앱이 열리지 않으면 ‘내용 복사’ 후 nam_tax3@naver.com 으로 보내주세요.</p>
+          </div>
+
+          <div class="recent">
+            <div class="recent-head">
+              <span class="mono">Saved on this device</span>
+              <button class="recent-clear" type="button" id="clearBtn">내역 비우기</button>
+            </div>
+            <div class="recent-list" id="recentList"></div>
+            <p class="recent-empty" id="recentEmpty">아직 이 기기에 저장된 신청 내역이 없습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="brand" style="gap:12px">
+          <span class="brand__mark" aria-hidden="true"><svg><use href="#ic-seal"/></svg></span>
+          <span class="brand__txt">
+            <span class="brand__name">NAMTAX</span>
+            <span class="brand__sub">Franchise Hub · 남택스컨설팅</span>
+          </span>
+        </span>
+        <p>
+          가맹본부와 예비 가맹점주를 한 흐름으로 연결하는 4자격 원스톱
+          프랜차이즈 허브. 남성옥세무회계 · 남택스컨설팅.
+        </p>
+        <a class="foot-mail" href="mailto:nam_tax3@naver.com">nam_tax3@naver.com</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Sections</h4>
+        <ul>
+          <li><a href="#credentials">4대 자격 시너지</a></li>
+          <li><a href="#tracks">본사 · 예비 점주</a></li>
+          <li><a href="#diagnosis">간단 자가진단</a></li>
+          <li><a href="#contact">상담 신청</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h4>Office</h4>
+        <ul>
+          <li>서울 강서구 마곡중앙로 161-8</li>
+          <li>두산더랜드파크 C동 417~419호</li>
+          <li>마곡나루역 인접</li>
+          <li>대표 남성옥 · 세무사·경영지도사·가맹거래사·공인중개사</li>
+          <li>사업자등록번호 696-45-00103</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="foot-legal" open>
+      <summary>Legal Notice · 법적 고지</summary>
+      <ul>
+        <li>본 페이지의 내용은 일반적인 정보 제공을 위한 것으로, 특정 가맹본부나 가맹점의 매출·수익을 보장하지 않습니다.</li>
+        <li>정보공개서의 예상 매출은 참고 자료이며 실제 결과와 다를 수 있습니다. 가맹 계약 전 반드시 원문과 산정 근거를 확인하세요.</li>
+        <li>가맹사업법, 세무사법, 공인중개사법 등 관련 법령과 소관 기관의 기준을 준수합니다.</li>
+        <li>세무·회계 업무와 중개 업무는 개별 위임 계약과 관련 법령상 요건을 갖춘 범위에서 수행됩니다.</li>
+        <li>상담 신청 시 수집한 정보는 상담 회신 목적으로만 사용하며, 목적 달성 후 파기합니다.</li>
+        <li>정책자금은 지원이 확정된 것이 아니며, 심사 기관의 판단에 따라 달라집니다.</li>
+      </ul>
+    </details>
+
+    <div class="foot-bottom">
+      <span>© 2026 NAMTAX Consulting. All rights reserved.</span>
+      <span>Franchise Hub · Magok, Seoul</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div style="padding:16px;text-align:center;background:#0B132B;color:#F8FAFC;font-size:13px">
+    자가진단과 상담 신청에는 JavaScript가 필요합니다. 상담은 nam_tax3@naver.com 으로 보내주세요.
+  </div>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------
+     0. 유틸
+     --------------------------------------------------------- */
+  var $  = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  var toastEl = $('#toast');
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2800);
+  }
+
+  /* ---------------------------------------------------------
+     1. 테마
+     --------------------------------------------------------- */
+  var themeBtn = $('#themeBtn');
+  function syncThemeLabel() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (themeBtn) themeBtn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+  }
+  syncThemeLabel();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('ntx.theme', next); } catch (e) {}
+      syncThemeLabel();
+    });
+  }
+
+  /* ---------------------------------------------------------
+     2. 헤더 상태 · 스크롤 등장 · 현재 섹션
+     --------------------------------------------------------- */
+  var head = $('#siteHead');
+  function onScroll() {
+    if (!head) return;
+    head.classList.toggle('is-stuck', window.scrollY > 12);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          revealIO.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealEls.forEach(function (el) { revealIO.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  var navLinks = $$('.head-nav a');
+  var sectionIds = ['credentials', 'tracks', 'diagnosis', 'contact'];
+  if ('IntersectionObserver' in window && navLinks.length) {
+    var secIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a) {
+          a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id ? 'true' : 'false');
+        });
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+    sectionIds.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) secIO.observe(el);
+    });
+  }
+
+  /* ---------------------------------------------------------
+     3. 본사 / 점주 탭
+     --------------------------------------------------------- */
+  var trackTabs = $$('.track-tabs [role="tab"]');
+  function selectTrack(key) {
+    trackTabs.forEach(function (b) {
+      var on = b.dataset.track === key;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    $$('.track-panel').forEach(function (p) {
+      var show = p.dataset.panel === key;
+      p.hidden = !show;
+      if (show) {
+        p.style.animation = 'none';
+        void p.offsetWidth;
+        p.style.animation = '';
+      }
+    });
+  }
+  trackTabs.forEach(function (btn, i) {
+    btn.addEventListener('click', function () { selectTrack(btn.dataset.track); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var next = (i + (e.key === 'ArrowRight' ? 1 : -1) + trackTabs.length) % trackTabs.length;
+      trackTabs[next].focus();
+      selectTrack(trackTabs[next].dataset.track);
+    });
+  });
+
+  /* ---------------------------------------------------------
+     4. 자가진단
+     --------------------------------------------------------- */
+  var DIAG = {
+    hq: {
+      questions: [
+        {
+          id: 'size', q: '현재 가맹점 수', hint: '직영점 제외',
+          options: [
+            { v: 'none', t: '아직 없음', s: '신규 브랜드' },
+            { v: 'small', t: '1~5개' },
+            { v: 'mid', t: '6~20개' },
+            { v: 'large', t: '21개 이상' }
+          ]
+        },
+        {
+          id: 'doc', q: '정보공개서 보유 여부',
+          options: [
+            { v: 'done', t: '등록 완료' },
+            { v: 'wip', t: '작성 중' },
+            { v: 'none', t: '없음 · 미등록' }
+          ]
+        },
+        {
+          id: 'priority', q: '가장 시급한 과제',
+          options: [
+            { v: 'recruit', t: '가맹점 모집' },
+            { v: 'renew', t: '정기변경 · 결산' },
+            { v: 'contract', t: '계약 · 분쟁 예방' },
+            { v: 'tax', t: '세무 기장' }
+          ]
+        }
+      ]
+    },
+    owner: {
+      questions: [
+        {
+          id: 'budget', q: '예상 창업 예산', hint: '보증금·시설비 포함',
+          options: [
+            { v: 'b1', t: '1억 미만' },
+            { v: 'b2', t: '1~3억' },
+            { v: 'b3', t: '3~5억' },
+            { v: 'b4', t: '5억 이상' }
+          ]
+        },
+        {
+          id: 'region', q: '희망 지역',
+          options: [
+            { v: 'seoul', t: '서울' },
+            { v: 'metro', t: '수도권' },
+            { v: 'city', t: '지방 광역시' },
+            { v: 'etc', t: '그 외' }
+          ]
+        },
+        {
+          id: 'stage', q: '현재 검토 단계',
+          options: [
+            { v: 'compare', t: '브랜드 비교 중' },
+            { v: 'doc', t: '정보공개서 검토' },
+            { v: 'contract', t: '계약 직전' },
+            { v: 'location', t: '입지 물색' }
+          ]
+        }
+      ]
+    }
+  };
+
+  var diagAnswers = { hq: {}, owner: {} };
+  var diagMode = 'hq';
+  var qWrap = $('#diagQuestions');
+  var diagBar = $('#diagBar');
+  var diagCount = $('#diagCount');
+  var resultEmpty = $('#resultEmpty');
+  var resultBody = $('#resultBody');
+  var resTrack = $('#resTrack');
+  var resDesc = $('#resDesc');
+  var resSummary = $('#resSummary');
+  var resPoints = $('#resPoints');
+  var lastResult = null;
+
+  function optionLabel(mode, qid, val) {
+    var q = DIAG[mode].questions.filter(function (x) { return x.id === qid; })[0];
+    if (!q) return '';
+    var o = q.options.filter(function (x) { return x.v === val; })[0];
+    return o ? o.t : '';
+  }
+
+  function uniqCap(arr, cap) {
+    var out = [];
+    arr.forEach(function (v) { if (v && out.indexOf(v) === -1) out.push(v); });
+    return out.slice(0, cap);
+  }
+
+  var HQ_TRACK = {
+    none:  { name: '브랜드 런치 트랙', desc: '모집을 시작하기 전에 표준과 서류를 먼저 세우는 단계입니다.' },
+    small: { name: '성장 정비 트랙', desc: '초기 가맹점의 운영을 표준화하고 등록·계약 서류를 정비하는 단계입니다.' },
+    mid:   { name: '본사 운영 안정화 트랙', desc: '정기변경과 결산, 가맹점 관리를 한 일정으로 묶는 단계입니다.' },
+    large: { name: '확장 관리 트랙', desc: '다점포 운영의 계약·세무·분쟁 리스크를 줄이는 단계입니다.' }
+  };
+  var HQ_POINTS = {
+    none:  ['브랜드 표준화(메뉴·매뉴얼·원가표) 정리', '가맹사업법상 정보공개서 등록 요건 확인', '직영 기준의 운영 데이터 확보'],
+    small: ['표준 가맹계약서와 영업지역 설정 점검', '가맹점별 매출·원가 장부 정리', '정보공개서 기재 사항 최신화'],
+    mid:   ['정기변경 서류를 4월 마감에서 역산해 준비', '가맹금 수납·로열티 처리 기준 정리', '가맹점 관리 대장과 세무 자료 일치'],
+    large: ['다점포 계약·갱신·해지 조건 표준화', '본사·가맹점 간 정산 구조 점검', '분쟁 예방 조항과 기록 관리']
+  };
+  var HQ_DOC = {
+    done: ['정기변경 일정표 확정 — 매년 4월 마감', '변경 항목(가맹점 수·가맹금·영업지역) 사전 정리'],
+    wip:  ['기재 항목 누락 점검 — 가맹금·영업지역·예상 매출 산정 근거', '등록 전 모집·광고 제한 기준 확인'],
+    none: ['가맹사업법상 정보공개서 등록 의무 확인', '등록 전 가맹 희망자 모집이 제한된다는 점 확인']
+  };
+  var HQ_PRIO = {
+    recruit:  '모집 채널과 상담 응대 흐름 정리',
+    renew:    '결산 자료와 정기변경 서류를 한 일정으로 통합',
+    contract: '계약 전 설명 의무와 서면 교부 절차 점검',
+    tax:      '본사 기장·결산 주기와 담당 체계 정리'
+  };
+
+  var OWNER_TRACK = {
+    compare:  { name: '창업 사전진단 트랙', desc: '브랜드를 좁히기 전에 예산과 지역, 회수 구조를 먼저 정리합니다.' },
+    doc:      { name: '정보공개서 팩트체크 트랙', desc: '등록 여부와 기재 내용을 법령 기준으로 확인합니다.' },
+    contract: { name: '계약 전 최종 점검 트랙', desc: '서명 전에 계약서 조항과 비용 구조를 마지막으로 확인합니다.' },
+    location: { name: '입지·상권 검토 트랙', desc: '후보 점포를 같은 기준으로 비교합니다.' }
+  };
+  var OWNER_BUDGET = {
+    b1: ['자기자본·정책자금 비중과 예비비 확보', '보증금·권리금·시설비 항목별 견적'],
+    b2: ['초기 투자표와 3년 현금흐름 가정 정리', '가맹금·교육비·필수 구매 항목 확인'],
+    b3: ['법인과 개인의 유불리 사전 검토', '자금 조달 순서(자기자본·정책자금·금융) 정리'],
+    b4: ['투자 회수 기간과 출점 전략 검토', '법인 설립·지분·세무 구조 사전 설계']
+  };
+  var OWNER_REGION = {
+    seoul: '후보 상권의 임대 시세와 공실률 확인',
+    metro: '신도시·배후 주거지의 유동 인구 확인',
+    city:  '핵심 상권과 외곽 상권의 임대 조건 비교',
+    etc:   '지역 내 동종 업종 밀도와 배달 수요 확인'
+  };
+  var OWNER_STAGE = {
+    compare:  ['비교 브랜드 3곳의 정보공개서 등록 여부 확인', '가맹비·로열티·필수품목 비교표 작성'],
+    doc:      ['예상 매출의 산정 근거 확인 — 보장 아님', '가맹점 현황과 폐점 이력 확인'],
+    contract: ['계약서의 해지·갱신·위약금 조항 확인', '가맹본부의 설명 의무 이행 여부 확인'],
+    location: ['후보 점포 3곳의 임대 조건·권리금 비교', '영업지역 보호 범위 확인']
+  };
+
+  function evaluate(mode, a) {
+    if (mode === 'hq') {
+      if (!a.size || !a.doc || !a.priority) return null;
+      var points = uniqCap(
+        HQ_DOC[a.doc].concat(HQ_POINTS[a.size], [HQ_PRIO[a.priority]]), 5
+      );
+      return {
+        mode: mode,
+        track: HQ_TRACK[a.size],
+        summary: '가맹점 ' + optionLabel('hq', 'size', a.size) +
+                 ' · 정보공개서 ' + optionLabel('hq', 'doc', a.doc) +
+                 ' · 최우선 과제 ‘' + optionLabel('hq', 'priority', a.priority) + '’ 기준으로 정리했습니다.',
+        points: points,
+        interest: { recruit: 'recruit', renew: 'renew', contract: 'contract', tax: 'tax' }[a.priority] || 'recruit'
+      };
+    }
+    if (!a.budget || !a.region || !a.stage) return null;
+    var p2 = uniqCap(
+      OWNER_STAGE[a.stage].concat(
+        OWNER_BUDGET[a.budget],
+        [OWNER_REGION[a.region], '창업 세무 — 법인/개인 유불리와 부가세 구조 확인']
+      ), 5
+    );
+    return {
+      mode: 'owner',
+      track: OWNER_TRACK[a.stage],
+      summary: '예산 ' + optionLabel('owner', 'budget', a.budget) +
+               ' · 희망 지역 ' + optionLabel('owner', 'region', a.region) +
+               ' · 단계 ‘' + optionLabel('owner', 'stage', a.stage) + '’ 기준으로 정리했습니다.',
+      points: p2,
+      interest: { compare: 'doc', doc: 'doc', contract: 'contract', location: 'location' }[a.stage] || 'doc'
+    };
+  }
+
+  function renderQuestions() {
+    if (!qWrap) return;
+    var conf = DIAG[diagMode];
+    var answers = diagAnswers[diagMode];
+    qWrap.innerHTML = conf.questions.map(function (q, qi) {
+      return '<div class="qgroup">' +
+        '<div class="qhead">' +
+          '<span class="qno">Q' + (qi + 1) + '</span>' +
+          '<h3 id="q-' + q.id + '">' + esc(q.q) + '</h3>' +
+          (q.hint ? '<span class="qhint">' + esc(q.hint) + '</span>' : '') +
+        '</div>' +
+        '<div class="chips" role="group" aria-labelledby="q-' + q.id + '">' +
+          q.options.map(function (o) {
+            var on = answers[q.id] === o.v;
+            return '<button class="chip" type="button" data-q="' + q.id + '" data-v="' + o.v + '" aria-pressed="' + on + '">' +
+              '<span class="chip-t">' + esc(o.t) + '</span>' +
+              (o.s ? '<span class="chip-s">' + esc(o.s) + '</span>' : '') +
+            '</button>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderResult() {
+    var conf = DIAG[diagMode];
+    var answers = diagAnswers[diagMode];
+    var done = conf.questions.filter(function (q) { return !!answers[q.id]; }).length;
+    if (diagCount) diagCount.textContent = done + ' / ' + conf.questions.length;
+    if (diagBar) diagBar.style.width = (done / conf.questions.length * 100) + '%';
+
+    var res = evaluate(diagMode, answers);
+    lastResult = res;
+
+    if (!res) {
+      if (resultEmpty) resultEmpty.hidden = false;
+      if (resultBody) resultBody.hidden = true;
+      return;
+    }
+
+    if (resTrack) resTrack.textContent = res.track.name;
+    if (resDesc) resDesc.textContent = res.track.desc;
+    if (resSummary) resSummary.textContent = res.summary;
+    if (resPoints) {
+      resPoints.innerHTML = res.points.map(function (p) {
+        return '<li><svg aria-hidden="true"><use href="#ic-check"/></svg><span>' + esc(p) + '</span></li>';
+      }).join('');
+    }
+    if (resultEmpty) resultEmpty.hidden = true;
+    if (resultBody) {
+      resultBody.hidden = false;
+      resultBody.style.animation = 'none';
+      void resultBody.offsetWidth;
+      resultBody.style.animation = '';
+    }
+  }
+
+  function setDiagMode(mode) {
+    diagMode = mode;
+    $$('[data-diag-type]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.diagType === mode ? 'true' : 'false');
+    });
+    renderQuestions();
+    renderResult();
+  }
+
+  $$('[data-diag-type]').forEach(function (b) {
+    b.addEventListener('click', function () { setDiagMode(b.dataset.diagType); });
+  });
+
+  if (qWrap) {
+    qWrap.addEventListener('click', function (e) {
+      var chip = e.target.closest('.chip');
+      if (!chip) return;
+      var q = chip.dataset.q;
+      var v = chip.dataset.v;
+      diagAnswers[diagMode][q] = (diagAnswers[diagMode][q] === v) ? null : v;
+      var group = chip.parentElement;
+      $$('.chip', group).forEach(function (c) {
+        c.setAttribute('aria-pressed', c === chip && !!diagAnswers[diagMode][q] ? 'true' : 'false');
+      });
+      renderResult();
+    });
+  }
+
+  /* ---------------------------------------------------------
+     5. 상담 폼
+     --------------------------------------------------------- */
+  var INTERESTS = {
+    hq: [
+      { v: 'recruit', t: '가맹점 영업·모집 대행' },
+      { v: 'renew', t: '정보공개서 정기변경·결산' },
+      { v: 'contract', t: '가맹계약·분쟁 예방' },
+      { v: 'tax', t: '세무 기장' },
+      { v: 'etc', t: '기타' }
+    ],
+    owner: [
+      { v: 'doc', t: '정보공개서 팩트체크' },
+      { v: 'location', t: '상권·점포 입지 검토' },
+      { v: 'tax', t: '창업 세무·법인/개인 유불리' },
+      { v: 'fund', t: '정책자금 사전 진단' },
+      { v: 'contract', t: '가맹계약·조건 검토' },
+      { v: 'etc', t: '기타' }
+    ]
+  };
+  var formMode = 'hq';
+  var interestValue = '';
+  var interestWrap = $('#interestChips');
+  var inquiryForm = $('#inquiryForm');
+  var successPanel = $('#successPanel');
+  var recentList = $('#recentList');
+  var recentEmpty = $('#recentEmpty');
+  var nameLabel = $('#nameLabel');
+
+  function renderInterests() {
+    if (!interestWrap) return;
+    interestValue = '';
+    interestWrap.innerHTML = INTERESTS[formMode].map(function (o) {
+      return '<button class="chip" type="button" role="radio" aria-checked="false" data-interest="' + o.v + '">' +
+        '<span class="chip-t">' + esc(o.t) + '</span></button>';
+    }).join('');
+  }
+
+  function setFormMode(mode) {
+    formMode = mode;
+    $$('[data-form-mode]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.formMode === mode ? 'true' : 'false');
+    });
+    if (nameLabel) {
+      nameLabel.innerHTML = (mode === 'hq' ? '브랜드명 또는 이름' : '이름') + ' <em>Required</em>';
+    }
+    renderInterests();
+    clearError('interest');
+    var fName = $('#fName');
+    if (fName) fName.placeholder = mode === 'hq' ? '예) 남택스 / 홍길동' : '예) 홍길동';
+  }
+
+  $$('[data-form-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { setFormMode(b.dataset.formMode); });
+  });
+
+  if (interestWrap) {
+    interestWrap.addEventListener('click', function (e) {
+      var chip = e.target.closest('[data-interest]');
+      if (!chip) return;
+      interestValue = chip.dataset.interest;
+      $$('[data-interest]', interestWrap).forEach(function (c) {
+        c.setAttribute('aria-checked', c === chip ? 'true' : 'false');
+      });
+      clearError('interest');
+    });
+  }
+
+  /* --- 저장소 (localStorage, 실패 시 메모리) --- */
+  var KEY = 'ntx.inquiry.';
+  var memStore = [];
+
+  function storageKeys() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(KEY) === 0) out.push(k);
+      }
+    } catch (e) {}
+    return out;
+  }
+  function saveRecord(rec) {
+    try {
+      localStorage.setItem(KEY + rec.id, JSON.stringify(rec));
+      return true;
+    } catch (e) {
+      memStore.push(rec);
+      return false;
+    }
+  }
+  function readRecords() {
+    var arr = [];
+    storageKeys().forEach(function (k) {
+      try {
+        var v = JSON.parse(localStorage.getItem(k));
+        if (v && v.id) arr.push(v);
+      } catch (e) {}
+    });
+    if (!arr.length && memStore.length) arr = memStore.slice();
+    arr.sort(function (a, b) { return b.id - a.id; });
+    return arr.slice(0, 4);
+  }
+  function clearRecords() {
+    storageKeys().forEach(function (k) {
+      try { localStorage.removeItem(k); } catch (e) {}
+    });
+    memStore = [];
+  }
+
+  function fmtDate(ts) {
+    var d = new Date(ts);
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function maskContact(v) {
+    var s = String(v || '');
+    if (s.indexOf('@') > -1) {
+      var parts = s.split('@');
+      return parts[0].slice(0, 2) + '***@' + parts[1];
+    }
+    var d = s.replace(/\D/g, '');
+    if (d.length >= 10) return d.slice(0, 3) + '-****-' + d.slice(-4);
+    if (d.length >= 7) return d.slice(0, 3) + '-***-' + d.slice(-2);
+    return s.slice(0, 3) + '***';
+  }
+
+  function renderRecent() {
+    if (!recentList) return;
+    var rows = readRecords();
+    recentList.innerHTML = rows.map(function (r) {
+      var modeTxt = r.mode === 'hq' ? '본사' : '예비 점주';
+      var interestTxt = r.interest || '';
+      return '<div class="recent-item">' +
+        '<b>' + esc(r.name) + ' <span style="font-weight:400;color:var(--muted)">· ' + esc(modeTxt) + '</span></b>' +
+        '<span class="meta">' + esc(fmtDate(r.id)) + '</span>' +
+        '<p>' + esc(maskContact(r.contact)) + ' · ' + esc(interestTxt) + '</p>' +
+      '</div>';
+    }).join('');
+    if (recentEmpty) recentEmpty.style.display = rows.length ? 'none' : 'block';
+    var clearBtn = $('#clearBtn');
+    if (clearBtn) clearBtn.style.display = rows.length ? 'inline-block' : 'none';
+  }
+
+  var clearArmed = false;
+  var clearTimer = null;
+  var clearBtn = $('#clearBtn');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function () {
+      if (!clearArmed) {
+        clearArmed = true;
+        clearBtn.textContent = '한 번 더 누르면 지웁니다';
+        clearTimeout(clearTimer);
+        clearTimer = setTimeout(function () {
+          clearArmed = false;
+          clearBtn.textContent = '내역 비우기';
+        }, 3200);
+        return;
+      }
+      clearRecords();
+      clearArmed = false;
+      clearBtn.textContent = '내역 비우기';
+      renderRecent();
+      toast('이 기기에 저장된 신청 내역을 지웠습니다.');
+    });
+  }
+
+  /* --- 검증 --- */
+  function setError(key, msg) {
+    var el = $('#err-' + key);
+    var field = key === 'name' ? $('#fName') : key === 'contact' ? $('#fContact') : null;
+    if (el) { el.textContent = msg; el.classList.add('on'); }
+    if (field) field.setAttribute('aria-invalid', 'true');
+    if (key === 'consent') {
+      var box = $('#consentBox');
+      if (box) box.classList.add('err');
+    }
+  }
+  function clearError(key) {
+    var el = $('#err-' + key);
+    var field = key === 'name' ? $('#fName') : key === 'contact' ? $('#fContact') : null;
+    if (el) { el.textContent = ''; el.classList.remove('on'); }
+    if (field) field.removeAttribute('aria-invalid');
+    if (key === 'consent') {
+      var box = $('#consentBox');
+      if (box) box.classList.remove('err');
+    }
+  }
+
+  function buildMailto(rec) {
+    var modeTxt = rec.mode === 'hq' ? '가맹본부 (본사)' : '예비 가맹점주';
+    var subject = '[프랜차이즈 허브] ' + modeTxt + ' 상담 신청 — ' + rec.name;
+    var body = [
+      '상담 유형: ' + modeTxt,
+      '이름/브랜드명: ' + rec.name,
+      '연락처: ' + rec.contact,
+      '관심 분야: ' + rec.interest,
+      '',
+      '메모:',
+      rec.memo || '(없음)',
+      '',
+      '— 남택스 프랜차이즈 허브 상담 신청서'
+    ].join('\n');
+    return 'mailto:nam_tax3@naver.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+
+  function buildPlain(rec) {
+    var modeTxt = rec.mode === 'hq' ? '가맹본부 (본사)' : '예비 가맹점주';
+    return [
+      '[남택스 프랜차이즈 허브 상담 신청]',
+      '유형: ' + modeTxt,
+      '이름/브랜드명: ' + rec.name,
+      '연락처: ' + rec.contact,
+      '관심 분야: ' + rec.interest,
+      '메모: ' + (rec.memo || '(없음)')
+    ].join('\n');
+  }
+
+  var lastRecord = null;
+
+  if (inquiryForm) {
+    inquiryForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var name = ($('#fName').value || '').trim();
+      var contact = ($('#fContact').value || '').trim();
+      var memo = ($('#fMemo').value || '').trim();
+      var consent = $('#fConsent').checked;
+      var ok = true;
+
+      clearError('name'); clearError('contact'); clearError('interest'); clearError('consent');
+
+      if (name.length < 2) {
+        setError('name', '이름 또는 브랜드명을 2자 이상 적어주세요.');
+        ok = false;
+      }
+      var digits = contact.replace(/\D/g, '');
+      var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
+      if (!contact) {
+        setError('contact', '연락처를 적어주세요.');
+        ok = false;
+      } else if (!isEmail && (digits.length < 9 || digits.length > 12)) {
+        setError('contact', '휴대폰 번호 또는 이메일 형식을 확인해 주세요.');
+        ok = false;
+      }
+      if (!interestValue) {
+        setError('interest', '관심 분야를 하나 골라주세요.');
+        ok = false;
+      }
+      if (!consent) {
+        setError('consent', '상담 회신을 위해 개인정보 수집·이용 동의가 필요합니다.');
+        ok = false;
+      }
+
+      if (!ok) {
+        toast('확인이 필요한 항목이 있습니다.');
+        var firstBad = inquiryForm.querySelector('[aria-invalid="true"]');
+        if (firstBad) firstBad.focus();
+        return;
+      }
+
+      var interestText = '';
+      INTERESTS[formMode].forEach(function (o) { if (o.v === interestValue) interestText = o.t; });
+
+      var rec = {
+        id: Date.now(),
+        iso: new Date().toISOString(),
+        mode: formMode,
+        name: name,
+        contact: contact,
+        interest: interestText,
+        memo: memo
+      };
+      lastRecord = rec;
+
+      var saved = saveRecord(rec);
+      var successTitle = $('#successTitle');
+      if (successTitle) {
+        successTitle.textContent = saved ? '신청서를 저장했습니다.' : '신청서를 작성했습니다.';
+      }
+
+      var modeTxt = formMode === 'hq' ? '가맹본부 (본사)' : '예비 가맹점주';
+      var sum = $('#successSum');
+      if (sum) {
+        sum.innerHTML =
+          '<div><dt>유형</dt><dd>' + esc(modeTxt) + '</dd></div>' +
+          '<div><dt>이름</dt><dd>' + esc(name) + '</dd></div>' +
+          '<div><dt>연락처</dt><dd>' + esc(contact) + '</dd></div>' +
+          '<div><dt>관심 분야</dt><dd>' + esc(interestText) + '</dd></div>' +
+          (memo ? '<div><dt>메모</dt><dd>' + esc(memo.length > 90 ? memo.slice(0, 90) + '…' : memo) + '</dd></div>' : '');
+      }
+      var mailBtn = $('#mailBtn');
+      if (mailBtn) mailBtn.setAttribute('href', buildMailto(rec));
+
+      inquiryForm.hidden = true;
+      if (successPanel) successPanel.hidden = false;
+      renderRecent();
+      toast(saved ? '상담 신청서를 이 기기에 저장했습니다.' : '저장 공간을 사용할 수 없어 이번 화면에만 유지됩니다.');
+      var top = successPanel ? successPanel.getBoundingClientRect().top : 0;
+      if (top < 80 || top > window.innerHeight) {
+        var card = successPanel ? successPanel.closest('.form-card') : null;
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    ['#fName', '#fContact'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) el.addEventListener('input', function () {
+        clearError(sel === '#fName' ? 'name' : 'contact');
+      });
+    });
+    var consentEl = $('#fConsent');
+    if (consentEl) consentEl.addEventListener('change', function () { clearError('consent'); });
+  }
+
+  var copyBtn = $('#copyBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      if (!lastRecord) return;
+      var text = buildPlain(lastRecord);
+      var done = function () { toast('신청 내용을 복사했습니다.'); };
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch (err) { toast('복사가 되지 않았습니다. 내용을 직접 선택해 주세요.'); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  var againBtn = $('#againBtn');
+  if (againBtn) {
+    againBtn.addEventListener('click', function () {
+      if (successPanel) successPanel.hidden = true;
+      if (inquiryForm) {
+        inquiryForm.hidden = false;
+        inquiryForm.reset();
+        setFormMode(formMode);
+        var memo = $('#fMemo');
+        if (memo) memo.value = '';
+        renderRecent();
+        var card = inquiryForm.closest('.form-card');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  }
+
+  /* --- 히어로 CTA · 진단 결과 → 폼 --- */
+  function goToForm(mode) {
+    setFormMode(mode);
+    if (successPanel && !successPanel.hidden) {
+      successPanel.hidden = true;
+      if (inquiryForm) inquiryForm.hidden = false;
+    }
+    var target = document.getElementById('contact');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $$('[data-cta-mode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      goToForm(b.dataset.ctaMode);
+      toast(b.dataset.ctaMode === 'hq' ? '본사 상담 신청서로 이동했습니다.' : '예비 점주 상담 신청서로 이동했습니다.');
+    });
+  });
+
+  var resCta = $('#resCta');
+  if (resCta) {
+    resCta.addEventListener('click', function () {
+      if (!lastResult) return;
+      /* 순서 중요: goToForm 이 관심 분야 칩을 다시 그리므로, 선택은 그 뒤에 합니다. */
+      goToForm(lastResult.mode);
+      var want = lastResult.interest;
+      var chip = interestWrap ? interestWrap.querySelector('[data-interest="' + want + '"]') : null;
+      if (chip) chip.click();
+      var memo = $('#fMemo');
+      if (memo) {
+        memo.value = '자가진단 결과: ' + lastResult.track.name + '\n' + lastResult.summary + '\n\n상담을 신청합니다.';
+      }
+      toast('진단 결과를 신청서 메모에 담았습니다.');
+    });
+  }
+
+  /* --- 업무 행 → 해당 관심 분야로 상담 신청 --- */
+  $$('.track-item[data-interest]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var mode = btn.dataset.mode || 'hq';
+      goToForm(mode);
+      var chip = interestWrap ? interestWrap.querySelector('[data-interest="' + btn.dataset.interest + '"]') : null;
+      if (chip) chip.click();
+      toast('‘' + (btn.dataset.label || '상담') + '’ 항목으로 신청서를 채웠습니다.');
+    });
+  });
+
+  /* ---------------------------------------------------------
+     6. 초기화
+     --------------------------------------------------------- */
+  renderQuestions();
+  renderResult();
+  renderInterests();
+  renderRecent();
+})();
+</script>
+</body>
+</html>
