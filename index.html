@@ -10,6 +10,9 @@
 <meta property="og:site_name" content="남택스컨설팅 · 남성옥세무회계">
 <meta property="og:title" content="남택스 프랜차이즈 허브 — 본사와 예비 점주를 잇는 4자격 원스톱">
 <meta property="og:description" content="가맹거래사·공인중개사·세무사·경영지도사. 정보공개서 정기변경과 가맹계약 검토, 상권·입지 분석, 창업 세무를 한 창구에서.">
+<link rel="canonical" href="https://namtaxbanpo78-a11y.github.io/">
+<meta property="og:url" content="https://namtaxbanpo78-a11y.github.io/">
+<meta name="twitter:card" content="summary">
 <title>남택스 프랜차이즈 허브</title>
 <script>
   /* 테마를 첫 페인트 전에 결정해 깜빡임을 막습니다. */
@@ -349,6 +352,42 @@ html[data-theme="dark"] .ico-sun { display: none; }
 .head-cta:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
 .site-head.is-stuck .head-cta { color: var(--gold-text); }
 .site-head.is-stuck .head-cta:hover { color: var(--ink); }
+
+/* 대표전화 */
+.head-tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: .02em;
+  color: var(--gold-soft);
+  white-space: nowrap;
+  transition: color .25s;
+}
+.head-tel svg { width: 15px; height: 15px; color: var(--gold); flex: none; }
+.head-tel:hover { color: var(--gold); }
+.site-head.is-stuck .head-tel { color: var(--gold-text); }
+.site-head.is-stuck .head-tel svg { color: var(--gold-text); }
+
+.contact-tel { margin-top: 16px; }
+.contact-tel .mono { color: var(--gold-text); }
+.contact-tel a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--text);
+}
+.contact-tel a svg { width: 16px; height: 16px; color: var(--gold-text); flex: none; }
+.contact-tel a:hover { color: var(--gold-text); }
+.contact-tel span.hint { display: block; margin-top: 5px; font-size: 11.5px; color: var(--muted); }
 
 /* ---------- 히어로 ---------- */
 .hero {
@@ -1257,6 +1296,29 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
   color: var(--muted);
   word-break: keep-all;
 }
+.form-note b { color: var(--text); font-weight: 600; }
+.form-fail {
+  margin-top: 14px;
+  padding: 13px 14px;
+  border: 1px solid #C4553F;
+  background: rgba(196, 85, 63, .06);
+  border-radius: 2px;
+}
+.form-fail[hidden] { display: none; }
+.form-fail b { display: block; font-size: 12.5px; color: #B84A36; font-weight: 700; }
+.form-fail p { margin-top: 6px; font-size: 11.5px; line-height: 1.7; color: var(--text); word-break: keep-all; }
+.form-fail .fail-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.form-fail .fail-acts a {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid var(--line-2);
+  border-radius: 1px;
+  font-size: 11.5px; font-weight: 600;
+  color: var(--text);
+}
+.form-fail .fail-acts a:hover { border-color: var(--gold); color: var(--gold-text); }
+.form-fail .fail-acts svg { width: 13px; height: 13px; }
+html[data-theme="dark"] .form-fail b { color: #F09A85; }
 
 /* 최근 접수 */
 .recent {
@@ -1516,6 +1578,9 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
   .brand__sub { display: none; }
   .head-cta { padding: 0 11px; font-size: 11.5px; }
   .head-cta svg { display: none; }
+  .head-tel { padding: 0 2px; }
+  .head-tel span { display: none; }
+  .head-tel svg { width: 17px; height: 17px; }
   .icon-btn { width: 34px; height: 34px; }
   .hero { padding-top: 94px; }
   .hero-meta { gap: 4px 0; }
@@ -1609,6 +1674,9 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
       <rect x="3" y="5" width="18" height="14" rx="1.5"/>
       <path d="M3.5 6.5L12 13l8.5-6.5"/>
     </symbol>
+    <symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.3 3.6h2.9l1.4 3.5-1.9 1.4a10.8 10.8 0 0 0 5 5l1.4-1.9 3.5 1.4v2.9a2.1 2.1 0 0 1-2.3 2.1A15.9 15.9 0 0 1 4.2 5.9a2.1 2.1 0 0 1 2.1-2.3z"/>
+    </symbol>
     <symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="4"/>
       <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>
@@ -1647,6 +1715,10 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
     </nav>
 
     <div class="head-tools">
+      <a class="head-tel" href="tel:0269523198" aria-label="대표전화 02-6952-3198로 전화">
+        <svg aria-hidden="true"><use href="#ic-phone"/></svg>
+        <span>02-6952-3198</span>
+      </a>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드로 전환">
         <svg class="ico-sun" aria-hidden="true"><use href="#ic-sun"/></svg>
         <svg class="ico-moon" aria-hidden="true"><use href="#ic-moon"/></svg>
@@ -2103,6 +2175,15 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
             </a>
           </div>
 
+          <div class="contact-tel">
+            <span class="mono">Tel</span>
+            <a href="tel:0269523198">
+              <svg aria-hidden="true"><use href="#ic-phone"/></svg>
+              02-6952-3198
+            </a>
+            <span class="hint">평일 09:00–18:00 · 통화가 어려우면 신청서를 남겨 주세요.</span>
+          </div>
+
           <div class="contact-addr">
             <span class="mono">Office</span>
             <p>서울 강서구 마곡중앙로 161-8<br>두산더랜드파크 C동 417~419호</p>
@@ -2129,26 +2210,12 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
           </div>
 
           <!-- ============================================================
-               [호스팅 연동 안내]
-               현재 버전은 신청 내용을 이 브라우저의 localStorage 에만
-               저장합니다(개인정보가 서버로 전송되지 않습니다).
-               실제 호스팅에 올려 접수를 받으려면 아래 submitInquiry()
-               의 저장 지점 뒤에 서버 전송을 추가하세요.
-
-                 fetch('/api/inquiry', {
-                   method: 'POST',
-                   headers: { 'Content-Type': 'application/json' },
-                   body: JSON.stringify(record)
-                 }).then(function (r) {
-                   if (!r.ok) throw new Error('submit failed');
-                   return r.json();
-                 });
-
-               카페24·PHP 호스팅이면 mail() 로 받는 스크립트를,
-               별도 서버가 없으면 Formspree·EmailJS 같은 폼 엔드포인트를
-               위 fetch 주소로 지정하면 됩니다.
-               개인정보 수집·이용 동의 문구와 처리방침은 실제 정책에 맞게
-               교체하고, 전송 구간은 HTTPS 로 유지하세요.
+               [접수 연결] FormSubmit (https://formsubmit.co)
+               무료 AJAX 엔드포인트로 상담 내용을 nam_tax3@naver.com 에
+               그대로 전달합니다. 별도 서버·가입 없이 동작하며,
+               첫 전송 시 도착한 'Activate Form' 메일에서 활성화해야 합니다.
+               수신 주소를 바꿀려면 submitInquiry() 안의 FORM_ENDPOINT 와
+               buildMailto() 의 주소를 같이 바꾸세요.
                ============================================================ -->
 
           <form id="inquiryForm" novalidate>
@@ -2188,20 +2255,36 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
 
             <div class="submit-row">
               <button class="submit-btn" type="submit" id="submitBtn">
-                <span>상담 신청서 접수</span>
+                <span id="submitLabel">상담 신청서 접수</span>
                 <svg aria-hidden="true"><use href="#ic-arrow"/></svg>
               </button>
             </div>
+
+            <div class="form-fail" id="formFail" hidden role="alert">
+              <b>자동 접수에 실패했습니다.</b>
+              <p>잠시 후 다시 시도하시거나, 아래로 바로 연락 주시면 담당자가 확인해 드립니다.</p>
+              <div class="fail-acts">
+                <a href="mailto:nam_tax3@naver.com" id="failMail">
+                  <svg aria-hidden="true"><use href="#ic-mail"/></svg>
+                  nam_tax3@naver.com
+                </a>
+                <a href="tel:0269523198">
+                  <svg aria-hidden="true"><use href="#ic-phone"/></svg>
+                  02-6952-3198
+                </a>
+              </div>
+            </div>
+
             <p class="form-note">
-              현재 시안 버전은 신청 내용을 이 기기에만 임시 저장합니다.
-              호스팅 연동 후에는 담당자 이메일로 전달되도록 설정됩니다.
+              접수된 내용은 <b>남택스컨설팅 담당자 메일(nam_tax3@naver.com)</b>로 바로 전달됩니다.
+              급한 상담은 <a href="tel:0269523198"><b>02-6952-3198</b></a>로 전화 주세요.
             </p>
           </form>
 
           <div class="success" id="successPanel" hidden aria-live="polite">
             <div class="success__badge"><svg aria-hidden="true"><use href="#ic-check"/></svg></div>
-            <h3 id="successTitle">신청서를 저장했습니다.</h3>
-            <p>내용을 확인한 뒤 아래에서 바로 메일로 보내거나 복사할 수 있습니다.</p>
+            <h3 id="successTitle">상담 신청이 접수되었습니다.</h3>
+            <p id="successLede">남택스컨설팅(nam_tax3@naver.com)으로 전달했습니다. 확인 후 남겨 주신 연락처로 회신드립니다.</p>
             <dl class="success__sum" id="successSum"></dl>
             <div class="success__acts">
               <a class="btn btn--gold" id="mailBtn" href="mailto:nam_tax3@naver.com">
@@ -2211,7 +2294,7 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
               <button class="btn btn--line" type="button" id="copyBtn">내용 복사</button>
               <button class="btn btn--line" type="button" id="againBtn">새로 작성</button>
             </div>
-            <p class="success__fine">메일 발송은 사용자의 메일 앱에서 최종 확인 후 전송됩니다. 메일 앱이 열리지 않으면 ‘내용 복사’ 후 nam_tax3@naver.com 으로 보내주세요.</p>
+            <p class="success__fine">접수 사본은 이 브라우저에도 남겨 둡니다. 메일로 한 번 더 보내고 싶으면 ‘메일 앱으로 보내기’를 쓰세요. 문의 02-6952-3198 · nam_tax3@naver.com</p>
           </div>
 
           <div class="recent">
@@ -2245,6 +2328,7 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
           프랜차이즈 허브. 남성옥세무회계 · 남택스컨설팅.
         </p>
         <a class="foot-mail" href="mailto:nam_tax3@naver.com">nam_tax3@naver.com</a>
+        <a class="foot-mail" href="tel:0269523198" style="text-decoration:none">TEL 02-6952-3198</a>
       </div>
 
       <div class="foot-col">
@@ -2263,6 +2347,7 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
           <li>서울 강서구 마곡중앙로 161-8</li>
           <li>두산더랜드파크 C동 417~419호</li>
           <li>마곡나루역 인접</li>
+          <li>대표전화 <a href="tel:0269523198">02-6952-3198</a></li>
           <li>대표 남성옥 · 세무사·경영지도사·가맹거래사·공인중개사</li>
           <li>사업자등록번호 696-45-00103</li>
         </ul>
@@ -2283,7 +2368,7 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
 
     <div class="foot-bottom">
       <span>© 2026 NAMTAX Consulting. All rights reserved.</span>
-      <span>Franchise Hub · Magok, Seoul</span>
+      <span>Franchise Hub · Magok, Seoul · <a href="tel:0269523198">02-6952-3198</a></span>
     </div>
   </div>
 </footer>
@@ -2292,7 +2377,7 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
 
 <noscript>
   <div style="padding:16px;text-align:center;background:#0B132B;color:#F8FAFC;font-size:13px">
-    자가진단과 상담 신청에는 JavaScript가 필요합니다. 상담은 nam_tax3@naver.com 으로 보내주세요.
+    자가진단과 상담 신청에는 JavaScript가 필요합니다. 상담은 02-6952-3198 또는 nam_tax3@naver.com 으로 보내주세요.
   </div>
 </noscript>
 
@@ -2895,6 +2980,106 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
 
   var lastRecord = null;
 
+  /* --- 상담 신청서 전송 (FormSubmit AJAX → nam_tax3@naver.com) --- */
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/nam_tax3@naver.com';
+  var sending = false;
+
+  function showFormFail(show) {
+    var box = $('#formFail');
+    if (box) box.hidden = !show;
+  }
+
+  function setSending(on) {
+    var btn = $('#submitBtn');
+    var label = $('#submitLabel');
+    if (btn) btn.disabled = on;
+    if (label) label.textContent = on ? '접수 중…' : '상담 신청서 접수';
+  }
+
+  function openSuccess(saved) {
+    var title = $('#successTitle');
+    if (title) title.textContent = '상담 신청이 접수되었습니다.';
+    if (inquiryForm) inquiryForm.hidden = true;
+    showFormFail(false);
+    if (successPanel) successPanel.hidden = false;
+    renderRecent();
+    toast('상담 신청이 남택스컨설팅(nam_tax3@naver.com)으로 접수되었습니다.');
+    var top = successPanel ? successPanel.getBoundingClientRect().top : 0;
+    if (top < 80 || top > window.innerHeight) {
+      var card = successPanel ? successPanel.closest('.form-card') : null;
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function sendInquiry(rec, modeTxt, saved) {
+    if (sending) return;
+    sending = true;
+    showFormFail(false);
+    setSending(true);
+
+    var payload = {
+      _subject: '[프랜차이즈 허브] ' + modeTxt + ' 상담 신청 — ' + rec.name,
+      _template: 'table',
+      _captcha: 'false',
+      '상담 유형': modeTxt,
+      '이름/브랜드명': rec.name,
+      '연락처': rec.contact,
+      '관심 분야': rec.interest,
+      '메모': rec.memo || '(없음)',
+      '접수 시각': fmtDate(rec.id) + ' (KST)',
+      '접수 페이지': 'https://namtaxbanpo78-a11y.github.io/'
+    };
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rec.contact)) payload._replyto = rec.contact;
+
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 18000) : null;
+
+    function done(ok) {
+      if (timer) clearTimeout(timer);
+      sending = false;
+      setSending(false);
+      if (ok) {
+        openSuccess(saved);
+      } else {
+        showFormFail(true);
+        toast('자동 접수에 실패했습니다. 02-6952-3198 또는 nam_tax3@naver.com 으로 연락 주세요.');
+        var box = $('#formFail');
+        if (box && box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+
+    var req;
+    try {
+      req = fetch(FORM_ENDPOINT, opts);
+    } catch (err) {
+      done(false);
+      return;
+    }
+
+    req.then(function (r) {
+      return r.text().then(function (txt) {
+        var json = null;
+        try { json = JSON.parse(txt); } catch (e) {}
+        if (!r.ok) throw new Error('http ' + r.status);
+        if (json && (json.success === 'false' || json.success === false)) {
+          throw new Error(json.message || 'rejected');
+        }
+        return true;
+      });
+    }).then(function () {
+      done(true);
+    }).catch(function () {
+      done(false);
+    });
+  }
+
   if (inquiryForm) {
     inquiryForm.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -2951,10 +3136,6 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
       lastRecord = rec;
 
       var saved = saveRecord(rec);
-      var successTitle = $('#successTitle');
-      if (successTitle) {
-        successTitle.textContent = saved ? '신청서를 저장했습니다.' : '신청서를 작성했습니다.';
-      }
 
       var modeTxt = formMode === 'hq' ? '가맹본부 (본사)' : '예비 가맹점주';
       var sum = $('#successSum');
@@ -2968,16 +3149,10 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
       }
       var mailBtn = $('#mailBtn');
       if (mailBtn) mailBtn.setAttribute('href', buildMailto(rec));
+      var failMail = $('#failMail');
+      if (failMail) failMail.setAttribute('href', buildMailto(rec));
 
-      inquiryForm.hidden = true;
-      if (successPanel) successPanel.hidden = false;
-      renderRecent();
-      toast(saved ? '상담 신청서를 이 기기에 저장했습니다.' : '저장 공간을 사용할 수 없어 이번 화면에만 유지됩니다.');
-      var top = successPanel ? successPanel.getBoundingClientRect().top : 0;
-      if (top < 80 || top > window.innerHeight) {
-        var card = successPanel ? successPanel.closest('.form-card') : null;
-        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+      sendInquiry(rec, modeTxt, saved);
     });
 
     ['#fName', '#fContact'].forEach(function (sel) {
@@ -3020,6 +3195,7 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
   if (againBtn) {
     againBtn.addEventListener('click', function () {
       if (successPanel) successPanel.hidden = true;
+      showFormFail(false);
       if (inquiryForm) {
         inquiryForm.hidden = false;
         inquiryForm.reset();
@@ -3036,6 +3212,7 @@ html[data-theme="dark"] .submit-btn svg { color: var(--ink); }
   /* --- 히어로 CTA · 진단 결과 → 폼 --- */
   function goToForm(mode) {
     setFormMode(mode);
+    showFormFail(false);
     if (successPanel && !successPanel.hidden) {
       successPanel.hidden = true;
       if (inquiryForm) inquiryForm.hidden = false;
