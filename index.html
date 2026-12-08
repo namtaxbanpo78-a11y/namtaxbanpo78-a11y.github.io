@@ -3031,7 +3031,8 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
     if (rec.memo) params.append(FORM_FIELDS.memo, rec.memo);
 
     function done(ok) {
-      if (timer) clearTimeout(timer);
+      if (settled) return;
+      settled = true;
       sending = false;
       setSending(false);
       if (ok) {
@@ -3044,33 +3045,32 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
       }
     }
 
-    /* no-cors 로 보내면 응답 본문은 읽지 않고 전송 완료 여부만 네트워크 단에서 판단합니다.
-       연결이 끊기는 경우를 위해 한 번 더 시도합니다. */
-    function attempt(left) {
-      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-      var t = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
-      var opts = { method: 'POST', mode: 'no-cors', body: params };
-      if (ctrl) opts.signal = ctrl.signal;
+    /* no-cors 로 보내면 응답 본문은 읽지 않습니다. 요청은 fetch 호출 즉시 나가므로,
+       응답이 늦어도 전송된 것으로 보고 일정 시간 뒤 접수 안내를 보여 줍니다.
+       (연결 자체가 없어 바로 실패하면 실패 안내를 보여 줍니다.) */
+    var settled = false;
+    var guard = setTimeout(function () { done(true); }, 10000);
 
+    function attempt() {
+      var opts = { method: 'POST', mode: 'no-cors', body: params };
       var req;
       try {
         req = fetch(FORM_ENDPOINT, opts);
       } catch (err) {
-        if (left > 1) { setTimeout(function () { attempt(left - 1); }, 1500); } else { done(false); }
+        clearTimeout(guard);
+        done(false);
         return;
       }
-
       req.then(function () {
-        if (t) clearTimeout(t);
+        clearTimeout(guard);
         done(true);
       }).catch(function () {
-        if (t) clearTimeout(t);
-        if (left > 1) setTimeout(function () { attempt(left - 1); }, 1500);
-        else done(false);
+        clearTimeout(guard);
+        done(false);
       });
     }
 
-    attempt(2);
+    attempt();
   }
 
   if (inquiryForm) {
