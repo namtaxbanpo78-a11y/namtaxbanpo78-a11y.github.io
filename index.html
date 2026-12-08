@@ -3030,9 +3030,6 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
     params.append(FORM_FIELDS.interest, rec.interest);
     if (rec.memo) params.append(FORM_FIELDS.memo, rec.memo);
 
-    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 18000) : null;
-
     function done(ok) {
       if (timer) clearTimeout(timer);
       sending = false;
@@ -3047,27 +3044,33 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
       }
     }
 
-    /* no-cors 로 보내면 응답 본문은 읽지 않고 전송 성공 여부만 네트워크 단에서 판단합니다. */
-    var opts = {
-      method: 'POST',
-      mode: 'no-cors',
-      body: params
-    };
-    if (ctrl) opts.signal = ctrl.signal;
+    /* no-cors 로 보내면 응답 본문은 읽지 않고 전송 완료 여부만 네트워크 단에서 판단합니다.
+       연결이 끊기는 경우를 위해 한 번 더 시도합니다. */
+    function attempt(left) {
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var t = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+      var opts = { method: 'POST', mode: 'no-cors', body: params };
+      if (ctrl) opts.signal = ctrl.signal;
 
-    var req;
-    try {
-      req = fetch(FORM_ENDPOINT, opts);
-    } catch (err) {
-      done(false);
-      return;
+      var req;
+      try {
+        req = fetch(FORM_ENDPOINT, opts);
+      } catch (err) {
+        if (left > 1) { setTimeout(function () { attempt(left - 1); }, 1500); } else { done(false); }
+        return;
+      }
+
+      req.then(function () {
+        if (t) clearTimeout(t);
+        done(true);
+      }).catch(function () {
+        if (t) clearTimeout(t);
+        if (left > 1) setTimeout(function () { attempt(left - 1); }, 1500);
+        else done(false);
+      });
     }
 
-    req.then(function () {
-      done(true);
-    }).catch(function () {
-      done(false);
-    });
+    attempt(2);
   }
 
   if (inquiryForm) {
