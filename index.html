@@ -2210,12 +2210,11 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
           </div>
 
           <!-- ============================================================
-               [접수 연결] FormSubmit (https://formsubmit.co)
-               무료 AJAX 엔드포인트로 상담 내용을 nam_tax3@naver.com 에
-               그대로 전달합니다. 별도 서버·가입 없이 동작하며,
-               첫 전송 시 도착한 'Activate Form' 메일에서 활성화해야 합니다.
-               수신 주소를 바꿀려면 submitInquiry() 안의 FORM_ENDPOINT 와
-               buildMailto() 의 주소를 같이 바꾸세요.
+               [접수 연결] Google 설문지 응답 엔드포인트(no-cors POST)
+               응답은 남택스컨설팅 구글 계정의 설문지
+               "남택스 프랜차이즈 허브 상담 신청"에 쌓이고,
+               새 응답 알림이 nam_tax3@naver.com 으로 전달됩니다.
+               문항을 바꾸면 아래 FORM_FIELDS 의 entry ID 도 같이 바꾸세요.
                ============================================================ -->
 
           <form id="inquiryForm" novalidate>
@@ -2980,8 +2979,15 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
 
   var lastRecord = null;
 
-  /* --- 상담 신청서 전송 (FormSubmit AJAX → nam_tax3@naver.com) --- */
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/nam_tax3@naver.com';
+  /* --- 상담 신청서 전송 (Google 설문지 응답 엔드포인트 → 남택스컨설팅 수신) --- */
+  var FORM_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSdju494Keh1EWBcPMBsK9pht1C54Cos6RpARxP-i2OFjd-JdQ/formResponse';
+  var FORM_FIELDS = {
+    mode: 'entry.4a3007b1',
+    name: 'entry.7a20405e',
+    contact: 'entry.16300b72',
+    interest: 'entry.42f6c388',
+    memo: 'entry.177c6e4a'
+  };
   var sending = false;
 
   function showFormFail(show) {
@@ -3017,19 +3023,12 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
     showFormFail(false);
     setSending(true);
 
-    var payload = {
-      _subject: '[프랜차이즈 허브] ' + modeTxt + ' 상담 신청 — ' + rec.name,
-      _template: 'table',
-      _captcha: 'false',
-      '상담 유형': modeTxt,
-      '이름/브랜드명': rec.name,
-      '연락처': rec.contact,
-      '관심 분야': rec.interest,
-      '메모': rec.memo || '(없음)',
-      '접수 시각': fmtDate(rec.id) + ' (KST)',
-      '접수 페이지': 'https://namtaxbanpo78-a11y.github.io/'
-    };
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rec.contact)) payload._replyto = rec.contact;
+    var params = new URLSearchParams();
+    params.append(FORM_FIELDS.mode, rec.mode === 'hq' ? '가맹본부 (본사)' : '예비 가맹점주');
+    params.append(FORM_FIELDS.name, rec.name);
+    params.append(FORM_FIELDS.contact, rec.contact);
+    params.append(FORM_FIELDS.interest, rec.interest);
+    if (rec.memo) params.append(FORM_FIELDS.memo, rec.memo);
 
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 18000) : null;
@@ -3048,10 +3047,11 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
       }
     }
 
+    /* no-cors 로 보내면 응답 본문은 읽지 않고 전송 성공 여부만 네트워크 단에서 판단합니다. */
     var opts = {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
+      mode: 'no-cors',
+      body: params
     };
     if (ctrl) opts.signal = ctrl.signal;
 
@@ -3063,17 +3063,7 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
       return;
     }
 
-    req.then(function (r) {
-      return r.text().then(function (txt) {
-        var json = null;
-        try { json = JSON.parse(txt); } catch (e) {}
-        if (!r.ok) throw new Error('http ' + r.status);
-        if (json && (json.success === 'false' || json.success === false)) {
-          throw new Error(json.message || 'rejected');
-        }
-        return true;
-      });
-    }).then(function () {
+    req.then(function () {
       done(true);
     }).catch(function () {
       done(false);
