@@ -1624,6 +1624,83 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
   .site-head, .hero-cta, .toast, .ticker { display: none; }
   body { background: #fff; color: #000; }
 }
+/* COLUMNS-CSS:START */
+/* 칼럼 섹션 */
+/* ---------- 칼럼 섹션 (build-columns.py 자동 생성) ---------- */
+.col-cards { display: grid; gap: 12px; }
+.col-cards > a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px 20px;
+  padding: clamp(18px, 2.4vw, 26px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.col-cards > a:hover {
+  border-color: var(--gold-line);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.col-cards .cc-num {
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: var(--gold-text);
+  min-width: 2.2ch;
+}
+.col-cards .cc-body { min-width: 0; }
+.col-cards .cc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.col-cards .cc-meta b { color: var(--gold-text); font-weight: 500; }
+.col-cards h3 {
+  margin-top: 9px;
+  font-size: clamp(1rem, 1.45vw, 1.14rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.45;
+  word-break: keep-all;
+  color: var(--text);
+}
+.col-cards p {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.78;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.col-cards .cc-go {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+.col-cards .cc-go svg { width: 13px; height: 13px; transition: transform .25s; }
+.col-cards > a:hover .cc-go svg { transform: translateX(3px); }
+.col-more { margin-top: 22px; display: flex; }
+
+@media (min-width: 760px) {
+  .col-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .col-cards > a { grid-template-columns: minmax(0, 1fr); }
+  .col-cards .cc-num { font-size: 24px; }
+}
+/* COLUMNS-CSS:END */
 </style>
 </head>
 <body>
@@ -1711,6 +1788,10 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
       <a href="#credentials">4대 자격</a>
       <a href="#tracks">본사 · 점주</a>
       <a href="#diagnosis">자가진단</a>
+<!-- COLUMNS-NAV:START -->
+      <a href="#columns">칼럼</a>
+<!-- COLUMNS-NAV:END -->
+
       <a href="#contact">상담 신청</a>
     </nav>
 
@@ -2144,12 +2225,73 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
   </section>
 
   <!-- ================= 04 상담 ================= -->
+<!-- COLUMNS-SECTION:START -->
+  <!-- ================= COLUMNS ================= -->
+  <section class="sec" id="columns">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-head__index">
+            <span class="num">04</span><span class="rule"></span><span class="kick">Columns</span>
+          </div>
+          <h2 class="sec-title">프랜차이즈 세무·가맹 칼럼</h2>
+        </div>
+        <p class="sec-desc">
+          정보공개서, 가맹금, 가맹점사업자단체처럼 본사와 점주가 같이 부딪히는 주제를
+          법령과 공개 자료로 확인해 정리했습니다.
+        </p>
+      </div>
+
+      <div class="col-cards">
+<a href="columns/03-가맹본부-세금계산서-가맹금로열티물류-발급-기준.html">
+  <span class="cc-num">03</span>
+  <div class="cc-body">
+    <p class="cc-meta"><b>3편</b><span>2026.12.05</span><span>5분</span></p>
+    <h3>가맹본부 세금계산서, 가맹금·로열티·물류 발급 기준</h3>
+    <p>가맹본부가 점주에게 받는 돈은 대부분 부가가치세가 붙는 거래여서, 받을 때마다 세금계산서 발급 여부와 시점을 함께 챙겨야 합니다. 지난 글 「정보공개서 정기변경 4월 마감, 결산 때 뽑을 숫자」에 이어, 이번에는 가맹본부 세금계산서 기준을 정리해 보겠습니다.</p>
+    <span class="cc-go">읽기<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</a>
+
+<a href="columns/02-정보공개서-정기변경-4월-마감-결산-때-뽑을-숫자.html">
+  <span class="cc-num">02</span>
+  <div class="cc-body">
+    <p class="cc-meta"><b>2편</b><span>2026.12.02</span><span>6분</span></p>
+    <h3>정보공개서 정기변경 4월 마감, 결산 때 뽑을 숫자</h3>
+    <p>정보공개서를 등록한 가맹본부는 매 사업연도가 끝난 후 120일 안에 정보공개서 정기변경(직전 사업연도 숫자를 반영하는 정기 변경등록)을 신청해야 합니다. 12월 결산 법인을 기준으로 계산하면 2027년 마감은 4월 30일(금)입니다.</p>
+    <span class="cc-go">읽기<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</a>
+
+<a href="columns/01-가맹점사업자단체-등록제-가맹본부가-미리-정리할-숫자.html">
+  <span class="cc-num">01</span>
+  <div class="cc-body">
+    <p class="cc-meta"><b>칼럼</b><span>2026.12.01</span><span>6분</span></p>
+    <h3>가맹점사업자단체 등록제, 가맹본부가 미리 정리할 숫자</h3>
+    <p>가맹점사업자단체 등록제가 2026년 12월 31일부터 시행된다는 소식, 알고 계시나요? 개정 가맹사업법에 따라 요건을 갖춘 가맹점사업자단체는 공정거래위원회에 등록할 수 있고, 등록단체가 거래조건 협의를 요청하면 가맹본부는 정해진 절차에 따라 협의해야 합니다.</p>
+    <span class="cc-go">읽기<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</a>
+      </div>
+
+      <div class="col-more">
+        <a class="btn btn--line" href="columns/">
+          <span class="btn__txt">
+            칼럼 전체 보기
+            <span class="btn__sub">3편 · 계속 추가됩니다</span>
+          </span>
+          <svg aria-hidden="true"><use href="#ic-arrow"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+<!-- COLUMNS-SECTION:END -->
   <section class="sec" id="contact">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
           <div class="sec-head__index">
-            <span class="num">04</span><span class="rule"></span><span class="kick">Consultation</span>
+            <span class="num">05</span><span class="rule"></span><span class="kick">Consultation</span>
           </div>
           <h2 class="sec-title">상담 신청</h2>
         </div>
@@ -2336,6 +2478,11 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
           <li><a href="#credentials">4대 자격 시너지</a></li>
           <li><a href="#tracks">본사 · 예비 점주</a></li>
           <li><a href="#diagnosis">간단 자가진단</a></li>
+<!-- COLUMNS-FOOT:START -->
+          <li><a href="#columns">칼럼</a></li>
+          <li><a href="columns/">칼럼 전체 보기</a></li>
+<!-- COLUMNS-FOOT:END -->
+
           <li><a href="#contact">상담 신청</a></li>
         </ul>
       </div>
