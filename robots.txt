@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://namtaxbanpo78-a11y.github.io/sitemap.xml
