@@ -1703,7 +1703,291 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
   .col-cards .cc-num { font-size: 24px; }
 }
 /* COLUMNS-CSS:END */
+
+/* =========================================================
+   FAQ (질문형 · Answer-First)
+   AEO·GEO: 질문을 화면에 그대로 쓰고, 첫 문장에서 바로 답한다.
+   ========================================================= */
+.faq-list {
+  display: grid;
+  gap: 10px;
+  max-width: 64rem;
+}
+.faq-list details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.faq-list details[open] {
+  border-color: var(--gold-line);
+  box-shadow: 0 22px 44px -38px rgba(11, 19, 43, .5);
+}
+.faq-list summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  padding: 17px 54px 17px 20px;
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  word-break: keep-all;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid var(--gold-text);
+  border-bottom: 1.5px solid var(--gold-text);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform .22s ease;
+}
+.faq-list details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.faq-list .faq-a {
+  padding: 0 20px 19px;
+  max-width: 62rem;
+}
+.faq-list .faq-a p {
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.faq-list .faq-a p + p { margin-top: 9px; }
+.faq-list .faq-a b { color: var(--text); font-weight: 650; }
+@media (max-width: 560px) {
+  .faq-list summary { padding: 15px 46px 15px 16px; font-size: 14.5px; }
+  .faq-list .faq-a { padding: 0 16px 16px; }
+}
 </style>
+<!-- AEO-JSONLD:START -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "AccountingService",
+    "LocalBusiness"
+   ],
+   "@id": "https://namtaxfc.com/#organization",
+   "name": "남택스컨설팅",
+   "alternateName": [
+    "남성옥세무회계",
+    "남택스컨설팅(NamTax Consulting)",
+    "NAMTAX Consulting"
+   ],
+   "legalName": "남성옥세무회계",
+   "description": "서울 강서구 마곡의 세무사무소. 세무사·가맹거래사·경영지도사·공인중개사 4자격으로 프랜차이즈 본사·가맹점 세무, 가맹계약·정보공개서, 온라인판매·해외직판 정산과 영세율, 상가 임대차와 권리금을 한 창구에서 다룹니다.",
+   "url": "https://namtaxfc.com/",
+   "telephone": "+82-2-6952-3198",
+   "email": "nam_tax3@naver.com",
+   "taxID": "696-45-00103",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "마곡중앙로 161-8 두산더랜드파크 C동 417, 418, 419호",
+    "addressLocality": "강서구",
+    "addressRegion": "서울특별시",
+    "postalCode": "07788",
+    "addressCountry": "KR"
+   },
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+     ],
+     "opens": "09:00",
+     "closes": "18:00"
+    }
+   ],
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "서울특별시"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "서울 강서구"
+    },
+    {
+     "@type": "Country",
+     "name": "대한민국"
+    }
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "상담",
+    "telephone": "+82-2-6952-3198",
+    "email": "nam_tax3@naver.com",
+    "areaServed": "KR",
+    "availableLanguage": [
+     "ko"
+    ]
+   },
+   "founder": {
+    "@id": "https://namtaxfc.com/#person"
+   },
+   "employee": {
+    "@id": "https://namtaxfc.com/#person"
+   },
+   "knowsAbout": [
+    "프랜차이즈 세무",
+    "정보공개서 정기변경",
+    "가맹계약 검토",
+    "가맹금과 로열티 부가가치세",
+    "가맹본부 결산",
+    "부가가치세 신고",
+    "종합소득세 신고",
+    "법인세 신고",
+    "기장",
+    "영세율과 수출실적명세서",
+    "해외직판 세무",
+    "온라인쇼핑몰 정산",
+    "구매대행 과세",
+    "상가 임대차와 권리금",
+    "창업 컨설팅",
+    "경영지도"
+   ],
+   "sameAs": [
+    "https://www.instagram.com/namtax__/",
+    "https://www.facebook.com/namtax1",
+    "https://blog.naver.com/nam_tax3",
+    "https://linktr.ee/namtax_",
+    "https://www.growthmate.co.kr/agents/g1a25f53b99a",
+    "https://namtnc.com/"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://namtaxfc.com/#person",
+   "name": "남성옥",
+   "jobTitle": "세무사",
+   "description": "남택스컨설팅(남성옥세무회계) 대표. 세무사·가맹거래사·경영지도사·공인중개사 4자격으로 프랜차이즈 본사·가맹점 세무와 가맹계약, 온라인판매·해외직판 세무, 상가 임대차를 상담합니다.",
+   "hasCredential": [
+    {
+     "@type": "EducationalOccupationalCredential",
+     "credentialCategory": "license",
+     "name": "세무사"
+    },
+    {
+     "@type": "EducationalOccupationalCredential",
+     "credentialCategory": "license",
+     "name": "가맹거래사"
+    },
+    {
+     "@type": "EducationalOccupationalCredential",
+     "credentialCategory": "license",
+     "name": "경영지도사"
+    },
+    {
+     "@type": "EducationalOccupationalCredential",
+     "credentialCategory": "license",
+     "name": "공인중개사"
+    }
+   ],
+   "worksFor": {
+    "@id": "https://namtaxfc.com/#organization"
+   },
+   "telephone": "+82-2-6952-3198",
+   "email": "nam_tax3@naver.com",
+   "sameAs": [
+    "https://www.instagram.com/namtax__/",
+    "https://www.facebook.com/namtax1",
+    "https://blog.naver.com/nam_tax3",
+    "https://linktr.ee/namtax_",
+    "https://www.growthmate.co.kr/agents/g1a25f53b99a",
+    "https://namtnc.com/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://namtaxfc.com/#website",
+   "url": "https://namtaxfc.com/",
+   "name": "남택스 프랜차이즈 허브",
+   "description": "프랜차이즈 가맹본부와 예비 가맹점주를 위한 세무·가맹 허브",
+   "inLanguage": "ko",
+   "publisher": {
+    "@id": "https://namtaxfc.com/#organization"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://namtaxfc.com/#faq",
+   "url": "https://namtaxfc.com/#faq",
+   "name": "자주 묻는 질문",
+   "inLanguage": "ko",
+   "isPartOf": {
+    "@id": "https://namtaxfc.com/#website"
+   },
+   "about": {
+    "@id": "https://namtaxfc.com/#organization"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "정보공개서 정기변경은 언제까지 해야 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "정보공개서를 등록한 가맹본부는 직전 사업연도가 끝난 날부터 120일 안에 정기변경등록을 신청해야 합니다. 12월 결산 법인이라면 다음 해 4월 30일이 마감입니다. 필요한 숫자는 직전 사업연도 말 현재 가맹점 수, 직전 사업연도 매출액과 영업이익, 가맹점 평균 매출액 등이며, 결산이 확정되기 전에 미리 뽑아 두면 마감 직전에 몰리지 않습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "가맹금과 로열티에는 부가세가 붙나요? 세금계산서는 언제 발급하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "가맹비·교육비 같은 가맹금과 월 로열티는 부가가치세가 붙는 용역의 대가로 보아 세금계산서 발급 대상입니다. 공급시기, 즉 대금을 청구하거나 받은 때를 기준으로 발급하고, 물류대금이나 상품 공급은 별도 거래로 나눠 표시합니다. 계약서 문구와 실제 제공한 내용에 따라 과세 구분이 달라지므로 발급 전에 항목별로 확인합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "가결산은 언제, 무엇을 준비해야 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "사업연도가 끝난 뒤 2~3개월 안에 가결산을 해 두면 정보공개서 정기변경과 법인세 신고, 배당을 같은 숫자로 맞출 수 있습니다. 준비할 것은 매출·매입 원장, 재고 실사표, 미지급금과 선수금 내역, 가맹점별 매출 자료입니다. 결산이 확정된 뒤에 숫자가 바뀌면 등록된 정보공개서도 다시 손봐야 하므로 가결산 단계에서 차이를 정리하는 편이 낫습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "세무사·가맹거래사·경영지도사·공인중개사 4자격으로 어디까지 한 번에 볼 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "정보공개서 작성과 가맹계약 검토(가맹거래사), 본사와 가맹점의 기장·부가세·법인세(세무사), 사업계획과 경영진단(경영지도사), 상가 임대차와 권리금(공인중개사)을 한 창구에서 봅니다. 각 자격의 업무 범위 안에서 같은 사실관계를 기준으로 검토하므로, 계약서·세무 자료·입지 자료가 서로 어긋나는 지점을 먼저 찾아낼 수 있습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "마곡 사무실 방문과 비대면 상담은 어떻게 진행되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "상담 신청서를 남기시거나 02-6952-3198로 전화 주시면 현황을 확인한 뒤 연락드립니다. 서류는 PDF나 사진으로 보내 주시면 되고, 방문이 어려우면 화상이나 전화로 상담합니다. 사무실은 9호선·공항철도 마곡나루역 2번 출구에서 도보 약 160m, 두산더랜드파크 C동 417·418·419호입니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "예비 가맹점주도 상담할 수 있나요? 무엇을 준비하면 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "예비 가맹점주도 상담합니다. 정보공개서와 가맹계약서, 예상 매출·비용 자료, 창업 예정 상가의 임대차 조건을 준비해 주시면 계약 조건과 세무 구조를 함께 확인합니다. 오픈한 뒤에는 기장과 부가세·종합소득세 신고까지 이어서 진행합니다."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- AEO-JSONLD:END -->
 </head>
 <body>
 
@@ -1793,6 +2077,7 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
 <!-- COLUMNS-NAV:START -->
       <a href="#columns">칼럼</a>
 <!-- COLUMNS-NAV:END -->
+      <a href="#faq">FAQ</a>
 
       <a href="#contact">상담 신청</a>
     </nav>
@@ -2288,12 +2573,61 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
     </div>
   </section>
 <!-- COLUMNS-SECTION:END -->
+
+  <!-- ================= FAQ (질문형·Answer-First) =================
+       AEO·GEO용 섹션. 항목은 work/aeo/apply_aeo.py 가 같은 원본에서
+       화면(FAQ-ITEMS)과 JSON-LD(FAQPage)를 함께 생성한다. -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-head__index">
+            <span class="num">05</span><span class="rule"></span><span class="kick">FAQ</span>
+          </div>
+          <h2 class="sec-title">가맹본부와 예비 점주가<br>먼저 묻는 것</h2>
+        </div>
+        <p class="sec-desc">
+          정보공개서, 가맹금, 결산, 상담 절차처럼 상담 전에 확인하는 질문을 질문 그대로 정리했습니다.
+          답변은 일반적인 기준이며, 개별 계약과 사실관계에 따라 달라질 수 있습니다.
+        </p>
+      </div>
+      <div class="faq-list" data-aeo="faq">
+<!-- FAQ-ITEMS:START -->
+        <details class="faq__item" open>
+          <summary class="faq__q">정보공개서 정기변경은 언제까지 해야 하나요?</summary>
+          <div class="faq-a"><p>정보공개서를 등록한 가맹본부는 직전 사업연도가 끝난 날부터 120일 안에 정기변경등록을 신청해야 합니다. 12월 결산 법인이라면 다음 해 4월 30일이 마감입니다. 필요한 숫자는 직전 사업연도 말 현재 가맹점 수, 직전 사업연도 매출액과 영업이익, 가맹점 평균 매출액 등이며, 결산이 확정되기 전에 미리 뽑아 두면 마감 직전에 몰리지 않습니다.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">가맹금과 로열티에는 부가세가 붙나요? 세금계산서는 언제 발급하나요?</summary>
+          <div class="faq-a"><p>가맹비·교육비 같은 가맹금과 월 로열티는 부가가치세가 붙는 용역의 대가로 보아 세금계산서 발급 대상입니다. 공급시기, 즉 대금을 청구하거나 받은 때를 기준으로 발급하고, 물류대금이나 상품 공급은 별도 거래로 나눠 표시합니다. 계약서 문구와 실제 제공한 내용에 따라 과세 구분이 달라지므로 발급 전에 항목별로 확인합니다.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">가결산은 언제, 무엇을 준비해야 하나요?</summary>
+          <div class="faq-a"><p>사업연도가 끝난 뒤 2~3개월 안에 가결산을 해 두면 정보공개서 정기변경과 법인세 신고, 배당을 같은 숫자로 맞출 수 있습니다. 준비할 것은 매출·매입 원장, 재고 실사표, 미지급금과 선수금 내역, 가맹점별 매출 자료입니다. 결산이 확정된 뒤에 숫자가 바뀌면 등록된 정보공개서도 다시 손봐야 하므로 가결산 단계에서 차이를 정리하는 편이 낫습니다.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">세무사·가맹거래사·경영지도사·공인중개사 4자격으로 어디까지 한 번에 볼 수 있나요?</summary>
+          <div class="faq-a"><p>정보공개서 작성과 가맹계약 검토(가맹거래사), 본사와 가맹점의 기장·부가세·법인세(세무사), 사업계획과 경영진단(경영지도사), 상가 임대차와 권리금(공인중개사)을 한 창구에서 봅니다. 각 자격의 업무 범위 안에서 같은 사실관계를 기준으로 검토하므로, 계약서·세무 자료·입지 자료가 서로 어긋나는 지점을 먼저 찾아낼 수 있습니다.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">마곡 사무실 방문과 비대면 상담은 어떻게 진행되나요?</summary>
+          <div class="faq-a"><p>상담 신청서를 남기시거나 02-6952-3198로 전화 주시면 현황을 확인한 뒤 연락드립니다. 서류는 PDF나 사진으로 보내 주시면 되고, 방문이 어려우면 화상이나 전화로 상담합니다. 사무실은 9호선·공항철도 마곡나루역 2번 출구에서 도보 약 160m, 두산더랜드파크 C동 417·418·419호입니다.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">예비 가맹점주도 상담할 수 있나요? 무엇을 준비하면 되나요?</summary>
+          <div class="faq-a"><p>예비 가맹점주도 상담합니다. 정보공개서와 가맹계약서, 예상 매출·비용 자료, 창업 예정 상가의 임대차 조건을 준비해 주시면 계약 조건과 세무 구조를 함께 확인합니다. 오픈한 뒤에는 기장과 부가세·종합소득세 신고까지 이어서 진행합니다.</p></div>
+        </details>
+<!-- FAQ-ITEMS:END -->
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="contact">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
           <div class="sec-head__index">
-            <span class="num">05</span><span class="rule"></span><span class="kick">Consultation</span>
+            <span class="num">06</span><span class="rule"></span><span class="kick">Consultation</span>
           </div>
           <h2 class="sec-title">상담 신청</h2>
         </div>
@@ -2600,7 +2934,7 @@ html[data-theme="dark"] .form-fail b { color: #F09A85; }
   }
 
   var navLinks = $$('.head-nav a');
-  var sectionIds = ['credentials', 'tracks', 'diagnosis', 'contact'];
+  var sectionIds = ['credentials', 'tracks', 'diagnosis', 'contact', 'faq'];
   if ('IntersectionObserver' in window && navLinks.length) {
     var secIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
