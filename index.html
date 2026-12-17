@@ -4018,6 +4018,7 @@ html.vatm-lock{overflow:hidden}
   }
 
   if (readUntil() > Date.now()) return;
+  if (new URLSearchParams(location.search).get('apply') === '1') return; // ?apply=1 UTM 접수 링크: 팝업 없이 바로 접수 폼으로
 
   box.addEventListener('click', function (e) {
     if (e.target.closest('[data-vatm-close]')) { close(); }
