@@ -297,6 +297,9 @@ html[data-theme="dark"] .prose tbody tr:nth-child(even) { background: rgba(233, 
 .cta__btn--gold:hover { background: #DFB271; }
 .cta__btn--line { border: 1px solid rgba(244, 247, 252, .28); color: #E9EDF6; }
 .cta__btn--line:hover { border-color: var(--gold); color: var(--gold-soft); }
+.cta__btn--kakao { background: #FEE500; color: #191919; gap: 6px; }
+.cta__btn--kakao:hover { background: #FFEB6B; }
+.cta__btn--kakao svg { width: 15px; height: 15px; }
 
 /* ---------- 필자 ---------- */
 .author {
